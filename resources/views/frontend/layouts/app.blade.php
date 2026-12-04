@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="{{ asset('frontend/css/main.css') }}?v={{ filemtime(public_path('frontend/css/main.css')) }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/details.css') }}?v={{ filemtime(public_path('frontend/css/details.css')) }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/home-hero.css') }}?v={{ filemtime(public_path('frontend/css/home-hero.css')) }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/premium-ui.css') }}?v={{ filemtime(public_path('frontend/css/premium-ui.css')) }}">
     @stack('styles')
 </head>
 

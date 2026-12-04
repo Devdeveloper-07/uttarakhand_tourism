@@ -4,7 +4,6 @@
 
 @section('content')
 
-<!-- Hero Banner -->
 <section class="contact-hero">
     <div class="contact-hero-bg">
         <div class="contact-hero-pattern"></div>
@@ -32,7 +31,6 @@
     </div>
 </section>
 
-<!-- Contact Info Cards -->
 <section class="contact-info-section">
     <div class="container">
         <div class="info-cards-row">
@@ -80,11 +78,9 @@
     </div>
 </section>
 
-<!-- Contact Section -->
 <section class="contact-main-section">
     <div class="container">
         <div class="row g-4">
-            <!-- Contact Form -->
             <div class="col-lg-7">
                 <div class="contact-form-premium">
                     <div class="form-premium-header">
@@ -183,10 +179,8 @@
                 </div>
             </div>
 
-            <!-- Contact Sidebar -->
             <div class="col-lg-5">
                 <div class="contact-sidebar">
-                    <!-- Quick Connect -->
                     <div class="sidebar-card">
                         <h4><i class="fa-solid fa-bolt"></i> Quick Connect</h4>
                         <p>Need urgent assistance? Connect with us instantly.</p>
@@ -202,31 +196,29 @@
                         </div>
                     </div>
 
-                    <!-- FAQ Preview -->
                     <div class="sidebar-card faq-card">
                         <h4><i class="fa-solid fa-circle-question"></i> Popular Questions</h4>
                         <div class="faq-list">
-                            <div class="faq-item">
-                                <i class="fa-solid fa-chevron-right"></i>
-                                <span>How do I book a tour package?</span>
-                            </div>
-                            <div class="faq-item">
-                                <i class="fa-solid fa-chevron-right"></i>
-                                <span>What is the cancellation policy?</span>
-                            </div>
-                            <div class="faq-item">
-                                <i class="fa-solid fa-chevron-right"></i>
-                                <span>Do you offer customized packages?</span>
-                            </div>
-                            <div class="faq-item">
-                                <i class="fa-solid fa-chevron-right"></i>
-                                <span>What payment methods are accepted?</span>
-                            </div>
+                            <details class="faq-item">
+                                <summary><span>How do I book a tour package?</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></summary>
+                                <div class="faq-answer"><p>Choose a package, open its details, select your travel information, and continue through the booking and payment steps.</p></div>
+                            </details>
+                            <details class="faq-item">
+                                <summary><span>What is the cancellation policy?</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></summary>
+                                <div class="faq-answer"><p>Cancellation terms can vary by stay or package. Check the details shown for your booking or contact our team for help.</p></div>
+                            </details>
+                            <details class="faq-item">
+                                <summary><span>Do you offer customized packages?</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></summary>
+                                <div class="faq-answer"><p>Contact our travel team with your destination, dates, and preferences to discuss your trip.</p></div>
+                            </details>
+                            <details class="faq-item">
+                                <summary><span>What payment methods are accepted?</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></summary>
+                                <div class="faq-answer"><p>Available payment methods are shown securely during checkout.</p></div>
+                            </details>
                         </div>
                         <a href="#" class="view-all-faq">View All FAQs <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
 
-                    <!-- Social Connect -->
                     <div class="sidebar-card social-card">
                         <h4><i class="fa-solid fa-share-nodes"></i> Follow Us</h4>
                         <p>Stay updated with latest offers and travel stories.</p>
@@ -251,7 +243,6 @@
     </div>
 </section>
 
-<!-- Map Section -->
 <section class="map-premium-section">
     <div class="container">
         <div class="map-header">

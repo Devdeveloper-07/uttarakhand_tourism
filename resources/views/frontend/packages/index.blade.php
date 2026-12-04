@@ -133,7 +133,7 @@
                     @if($package->thumbnail)
                         <img src="{{ asset('uploads/packages/'.$package->thumbnail) }}" alt="{{ $package->package_name }}" loading="lazy">
                     @else
-                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop" alt="Package">
+                        <div class="listing-image-placeholder" aria-label="No package image available"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></div>
                     @endif
                     @if ($package->duration)
                         <span class="mmt-badge">{{ $package->duration }}</span>

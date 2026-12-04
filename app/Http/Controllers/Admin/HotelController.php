@@ -31,17 +31,16 @@ class HotelController extends Controller
             'city' => 'required',
             'description' => 'required',
             'starting_price' => 'required|numeric',
-            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $image = null;
 
         if ($request->hasFile('thumbnail')) {
-
             $file = $request->file('thumbnail');
-
-            $image = time().'_'.$file->getClientOriginalName();
-
+            $extension = strtolower($file->getClientOriginalExtension());
+            $image = time().'_'.Str::uuid().'.'.$extension;
+            File::ensureDirectoryExists(public_path('uploads/hotels'));
             $file->move(public_path('uploads/hotels'), $image);
         }
 
@@ -75,7 +74,7 @@ class HotelController extends Controller
             'city' => 'required',
             'description' => 'required',
             'starting_price' => 'required|numeric',
-            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
         $image = $hotel->thumbnail;
@@ -89,9 +88,9 @@ class HotelController extends Controller
             }
 
             $file = $request->file('thumbnail');
-
-            $image = time().'_'.$file->getClientOriginalName();
-
+            $extension = strtolower($file->getClientOriginalExtension());
+            $image = time().'_'.Str::uuid().'.'.$extension;
+            File::ensureDirectoryExists(public_path('uploads/hotels'));
             $file->move(public_path('uploads/hotels'), $image);
         }
 

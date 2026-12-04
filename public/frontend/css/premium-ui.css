@@ -1,0 +1,151 @@
+/* Shared Uttarakhand travel design layer. Presentation only; Blade data and forms stay intact. */
+:root{--travel-forest:#234b3a;--travel-sage:#e8efea;--travel-paper:#f8f9f7;--travel-white:#fff;--travel-charcoal:#252b28;--travel-muted:#737b76;--travel-border:#e5e9e6;--travel-gold:#b99a62;--travel-shadow:0 12px 34px rgba(35,75,58,.08)}
+.frontend-site{--ui-ink:var(--travel-charcoal);--ui-muted:var(--travel-muted);--ui-primary:var(--travel-forest);--ui-bg:var(--travel-paper);--ui-line:var(--travel-border);--travel-navy:var(--travel-forest);--travel-blue:var(--travel-forest);--travel-blue-dark:#193b2d;--travel-ink:var(--travel-charcoal);--travel-muted:var(--travel-muted);--travel-line:var(--travel-border);--travel-radius:18px;--travel-shadow:var(--travel-shadow);color:var(--travel-charcoal);background:var(--travel-paper);font-family:"DM Sans","Segoe UI",sans-serif}
+.frontend-site .travel-header,.frontend-site .site-header{position:sticky;top:0;z-index:1030;border-bottom:1px solid var(--travel-border);background:rgba(255,255,255,.97);box-shadow:0 4px 18px rgba(31,55,43,.045);backdrop-filter:blur(12px)}
+.frontend-site .travel-header .navbar,.frontend-site .site-header .navbar{min-height:76px}
+.frontend-site .travel-brand-emblem,.frontend-site .auth-brand-emblem{color:var(--travel-forest);background:var(--travel-sage)}
+.frontend-site .travel-brand-name strong,.frontend-site .travel-nav-links .nav-link,.frontend-site .travel-login{color:var(--travel-charcoal)}
+.frontend-site .travel-nav-links .nav-link{border-radius:999px;font-weight:650;transition:background .2s,color .2s}
+.frontend-site .travel-nav-links .nav-link:hover,.frontend-site .travel-nav-links .nav-link.active{color:var(--travel-forest);background:var(--travel-sage)}
+.frontend-site .travel-cta,.frontend-site .btn-nav-primary,.frontend-site .mmt-search-btn,.frontend-site .mmt-book,.frontend-site .btn-search,.frontend-site .filter-btn,.frontend-site .btn-book-submit{border-color:var(--travel-forest);border-radius:10px;color:#fff;background:var(--travel-forest)}
+.frontend-site .travel-cta:hover,.frontend-site .btn-nav-primary:hover,.frontend-site .mmt-search-btn:hover,.frontend-site .mmt-book:hover,.frontend-site .btn-search:hover,.frontend-site .filter-btn:hover,.frontend-site .btn-book-submit:hover{border-color:#193b2d;color:#fff;background:#193b2d}
+.frontend-site .mmt-home-hero{background-image:linear-gradient(90deg,rgba(16,39,29,.78),rgba(16,39,29,.15)),url("../../assets/image/about.png");background-position:center 42%;background-size:cover}
+.frontend-site .mmt-home-hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.045em}
+.frontend-site .mmt-home-hero h1 em{color:#dfc697}
+.frontend-site .home-eyebrow{color:#eee3cf}
+.frontend-site .home-eyebrow span{background:var(--travel-gold)}
+.frontend-site .mmt-search-card,.frontend-site .search-card,.frontend-site .filter-wrapper{border:1px solid var(--travel-border);border-radius:18px;background:#fff;box-shadow:0 18px 48px rgba(22,44,32,.12)}
+.frontend-site .mmt-search-tab.active{color:var(--travel-forest);border-bottom-color:var(--travel-forest)}
+.frontend-site .mmt-field input:focus,.frontend-site .mmt-field select:focus,.frontend-site .form-control:focus,.frontend-site .form-select:focus,.frontend-site .filter-group input:focus,.frontend-site .filter-group select:focus{border-color:#84a591;box-shadow:0 0 0 3px rgba(35,75,58,.11)}
+.frontend-site .mmt-section,.frontend-site .packages-section,.frontend-site .hotels-section,.frontend-site .home-destinations-section{background:var(--travel-paper)}
+.frontend-site .mmt-section-head h2,.frontend-site .section-title,.frontend-site .home-destinations-heading h2{color:var(--travel-charcoal)}
+.frontend-site .home-section-kicker,.frontend-site .mmt-meta i,.frontend-site .section-tag,.frontend-site .mmt-link{color:#8c7043}
+.frontend-site .mmt-hotel-card,.frontend-site .mmt-list-card,.frontend-site .mmt-grid-card,.frontend-site .feature-box,.frontend-site .testimonial-card,.frontend-site .info-card-premium,.frontend-site .booking-card,.frontend-site .hotel-detail-card,.frontend-site .package-detail-card,.frontend-site .contact-card,.frontend-site .about-card,.frontend-site .gallery-item-card,.frontend-site .gallery-card{border:1px solid var(--travel-border);border-radius:18px;background:#fff;box-shadow:var(--travel-shadow)}
+.frontend-site .mmt-hotel-card:hover,.frontend-site .mmt-list-card:hover,.frontend-site .mmt-grid-card:hover{box-shadow:0 18px 38px rgba(35,75,58,.13)}
+.frontend-site .mmt-card-body h4,.frontend-site .mmt-price,.frontend-site .mmt-section-head h2,.frontend-site .mmt-list-card h4,.frontend-site .section-title{color:var(--travel-forest)}
+.frontend-site .mmt-amenities span,.frontend-site .amenity-tag,.frontend-site .filter-chip{border-color:#dce6df;color:#476452;background:var(--travel-sage)}
+.frontend-site .hero-banner,.frontend-site .hotels-hero,.frontend-site .about-hero,.frontend-site .contact-hero,.frontend-site .page-banner{background-image:linear-gradient(105deg,rgba(24,54,40,.9),rgba(35,75,58,.58)),url("../../assets/image/about.png");background-position:center;background-size:cover}
+.frontend-site .hero-title,.frontend-site .about-title,.frontend-site .contact-title,.frontend-site .page-banner h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em}
+.frontend-site .hero-tag,.frontend-site .hero-tagline{color:#ead9b8}
+.frontend-site .trust-icon,.frontend-site .feature-icon{color:var(--travel-forest);background:var(--travel-sage)}
+.frontend-site .home-destination-card{border-color:var(--travel-border);color:var(--travel-charcoal);box-shadow:var(--travel-shadow)}
+.frontend-site .home-destination-card:hover{color:var(--travel-forest)}
+.frontend-site .home-destination-art{background:linear-gradient(145deg,#426c58,#9bb3a2 56%,#d8c8a9)}
+.frontend-site #stats-section{background:var(--travel-paper)}
+.frontend-site .stat-number{color:var(--travel-forest)}
+.frontend-site .pagination .active .page-link{color:#fff;border-color:var(--travel-forest);background:var(--travel-forest)}
+.frontend-site #cta-section{background:linear-gradient(105deg,#193b2d,#315d48)}
+.frontend-site .filter-bar,.frontend-site .search-section{margin-top:-38px}
+.frontend-site .listing-results-bar,.frontend-site .results-bar,.frontend-site .trust-item{border-color:var(--travel-border);background:#fff}
+.frontend-site .site-footer{color:#e2e8e3;background:#1d3026}
+.frontend-site .site-footer .footer-newsletter{background:#294435}
+.frontend-site .site-footer .footer-main{background:#1d3026}
+.frontend-site .site-footer .footer-bottom{background:#17251d}
+.frontend-site .site-footer a,.frontend-site .site-footer p,.frontend-site .site-footer .footer-contact-mini{color:#c4d0c8}
+.frontend-site .site-footer a:hover{color:#dfc697}
+.frontend-site :focus-visible{outline:3px solid rgba(185,154,98,.5);outline-offset:3px}
+.frontend-site .table-responsive{border:1px solid var(--travel-border);border-radius:14px;background:#fff}
+.auth-page{--auth-ink:var(--travel-charcoal);--auth-muted:var(--travel-muted);--auth-primary:var(--travel-forest);--auth-line:var(--travel-border);--auth-bg:var(--travel-paper);font-family:"DM Sans","Segoe UI",sans-serif}
+.auth-page .auth-shell{border-color:var(--travel-border);border-radius:20px;box-shadow:0 20px 60px rgba(35,75,58,.12)}
+.auth-page .auth-site-brand{color:var(--travel-forest)}
+.auth-page .btn-primary,.auth-page button[type=submit]{border-color:var(--travel-forest);background:var(--travel-forest)}
+.auth-page .form-control:focus{border-color:#84a591;box-shadow:0 0 0 3px rgba(35,75,58,.11)}
+.account-page{color:var(--travel-charcoal);background:var(--travel-paper)}
+@media(max-width:767.98px){.frontend-site .travel-header .navbar,.frontend-site .site-header .navbar{min-height:66px}.frontend-site .mmt-home-hero{background-position:60% center}.frontend-site .filter-bar,.frontend-site .search-section{margin-top:-22px}.frontend-site .mmt-list-card,.frontend-site .packages-section .mmt-list-card,.frontend-site .hotels-list-section .mmt-list-card{grid-template-columns:1fr}.frontend-site .mmt-img-wrap,.frontend-site .mmt-img-wrap img{min-height:210px}.frontend-site .home-destinations-heading{align-items:flex-start;flex-direction:column}}
+
+/* New editorial home composition */
+.frontend-site:has(.mmt-home-hero) .travel-header{position:absolute;inset:0 0 auto;z-index:1030;border:0;background:linear-gradient(180deg,rgba(18,39,29,.65),transparent);box-shadow:none;backdrop-filter:none}
+.frontend-site:has(.mmt-home-hero) .travel-header .navbar{min-height:88px}
+.frontend-site:has(.mmt-home-hero) .travel-brand-name strong,.frontend-site:has(.mmt-home-hero) .travel-brand-name small,.frontend-site:has(.mmt-home-hero) .travel-nav-links .nav-link,.frontend-site:has(.mmt-home-hero) .travel-login{color:#fff}
+.frontend-site:has(.mmt-home-hero) .travel-brand-emblem{color:#fff;background:rgba(255,255,255,.13)}
+.frontend-site:has(.mmt-home-hero) .travel-nav-links .nav-link:hover,.frontend-site:has(.mmt-home-hero) .travel-nav-links .nav-link.active{color:#fff;background:rgba(255,255,255,.14)}
+.frontend-site:has(.mmt-home-hero) .travel-menu-toggle{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.92)}
+.frontend-site .mmt-home-hero{display:flex;min-height:min(790px,92vh);align-items:center;padding:142px 0 98px;background-image:linear-gradient(90deg,rgba(15,37,27,.8),rgba(15,37,27,.28) 58%,rgba(15,37,27,.08)),linear-gradient(0deg,rgba(14,32,23,.4),transparent 45%),url("../../assets/image/about.png");background-position:center 48%;}
+.frontend-site .mmt-home-hero .container{width:100%;max-width:1200px}
+.frontend-site .mmt-home-hero h1{max-width:760px;font-size:clamp(3.6rem,8vw,7rem);line-height:.96;letter-spacing:-.065em}
+.frontend-site .mmt-home-hero .lead-copy{max-width:560px;color:rgba(255,255,255,.85);font-size:1.05rem;line-height:1.7}
+.frontend-site .home-eyebrow{justify-content:flex-start;margin:0 0 22px;font-size:.7rem;letter-spacing:.2em}
+.frontend-site .mmt-search-card{max-width:1000px;margin:45px 0 0;border:0;border-radius:16px;box-shadow:0 28px 75px rgba(9,25,17,.25)}
+.frontend-site .mmt-search-tabs{padding-inline:18px;background:#f4f5f1}
+.frontend-site .mmt-search-tab{min-height:60px;font-size:.86rem}
+.frontend-site .mmt-search-body{padding:20px 22px 23px}
+.frontend-site .mmt-search-btn{min-height:52px;letter-spacing:.08em}
+.frontend-site .mmt-offer-strip{margin-top:20px}
+.frontend-site .mmt-chip{border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(16,37,27,.28);backdrop-filter:blur(6px)}
+.frontend-site #stats-section .mmt-stat-row{max-width:1080px;margin-top:-42px;border:0;box-shadow:0 16px 46px rgba(35,75,58,.1)}
+.frontend-site .home-destinations-section{padding:82px 0 64px}
+.frontend-site .home-destinations-heading{margin-bottom:30px}
+.frontend-site .home-destinations-heading h2,.frontend-site .mmt-section-head h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.15rem,4vw,3.4rem);font-weight:500;letter-spacing:-.045em}
+.frontend-site .home-destinations-section .row{display:grid;grid-template-columns:1.15fr .85fr 1fr 1fr;gap:16px;margin:0}
+.frontend-site .home-destinations-section .row>[class*="col-"]{width:auto;padding:0}
+.frontend-site .home-destination-card{position:relative;min-height:320px;justify-content:flex-end;overflow:hidden;border:0;border-radius:14px;color:#fff;background:#526b5b}
+.frontend-site .home-destination-art{position:absolute;inset:0;height:100%;padding:0;color:#fff;background:linear-gradient(0deg,rgba(15,32,23,.72),rgba(15,32,23,.04) 68%)}
+.frontend-site .home-destination-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:transform .6s ease}
+.frontend-site .home-destination-card:hover .home-destination-art img{transform:scale(1.05)}
+.frontend-site .home-destination-name,.frontend-site .home-destination-link{position:relative;z-index:1;padding-inline:20px;color:#fff}
+.frontend-site .home-destination-name{padding-top:0;font-family:Georgia,serif;font-size:1.6rem;font-weight:500}
+.frontend-site .home-destination-link{padding-bottom:18px;color:rgba(255,255,255,.82)}
+.frontend-site .home-hotels-section{padding:76px 0;background:#f0f2ed}
+.frontend-site .home-hotels-section .container:has(> .mmt-hotel-card){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.frontend-site .home-hotels-section .mmt-section-head{grid-column:1/-1;margin-bottom:12px}
+.frontend-site .home-hotels-section .mmt-hotel-card{display:flex;min-width:0;flex-direction:column;gap:0;margin:0;padding:0;overflow:hidden;border:0;border-radius:14px;box-shadow:0 8px 28px rgba(35,75,58,.08)}
+.frontend-site .home-hotels-section .mmt-img-wrap{height:230px;min-height:0;border-radius:0}
+.frontend-site .home-hotels-section .mmt-img-wrap img{height:100%;min-height:0;transition:transform .6s ease}
+.frontend-site .home-hotels-section .mmt-hotel-card:hover img{transform:scale(1.04)}
+.frontend-site .home-hotels-section .mmt-card-body{padding:20px 20px 6px}
+.frontend-site .home-hotels-section .mmt-card-price{align-items:flex-start;border:0;padding:4px 20px 20px}
+.frontend-site .home-hotels-section .mmt-book{margin-top:12px}
+.frontend-site .home-packages-section{padding:82px 0}
+.frontend-site .home-packages-section .mmt-grid-card{height:100%;overflow:hidden;border:0;border-radius:14px;box-shadow:0 10px 32px rgba(35,75,58,.09)}
+.frontend-site .home-packages-section .mmt-img-wrap{height:260px}
+.frontend-site .home-packages-section .mmt-img-wrap img{transition:transform .6s ease}
+.frontend-site .home-packages-section .mmt-grid-card:hover .mmt-img-wrap img{transform:scale(1.04)}
+.frontend-site #features-section{padding:70px 0;background:#e5ece5}
+.frontend-site #features-section .feature-box{border:0;border-radius:14px;background:rgba(255,255,255,.72);box-shadow:none}
+.frontend-site #features-section .feature-icon{width:44px;height:44px;border-radius:12px}
+.frontend-site #gallery-section{padding:78px 0}
+.frontend-site #gallery-section .gallery-card{height:100%;border:0;border-radius:12px}
+.frontend-site #gallery-section .gallery-card img{height:250px;transition:transform .5s ease}
+.frontend-site #gallery-section .gallery-card:hover img{transform:scale(1.04)}
+.frontend-site #testimonials-section{padding:74px 0;background:#f0f2ed!important}
+.frontend-site #testimonials-section .testimonial-card{border:0;border-radius:14px;box-shadow:0 8px 26px rgba(35,75,58,.07)}
+.frontend-site #cta-section{padding:76px 0;background:linear-gradient(110deg,#193b2d,#315b45)}
+.frontend-site .site-footer{margin-top:0}
+.frontend-site .site-footer .footer-newsletter{padding:36px 0;background:#e5ece5;color:var(--travel-charcoal)}
+.frontend-site .site-footer .footer-newsletter h4,.frontend-site .site-footer .footer-newsletter p{color:var(--travel-charcoal)}
+.frontend-site .site-footer .footer-newsletter i{color:var(--travel-forest)}
+.frontend-site .site-footer .footer-main{padding:64px 0;background:#1d3026}
+.frontend-site .site-footer .footer-logo-text span{color:#fff}
+.frontend-site .site-footer .footer-bottom{padding:18px 0;background:#17251d}
+@media(max-width:991.98px){.frontend-site:has(.mmt-home-hero) .travel-header{background:linear-gradient(180deg,rgba(18,39,29,.7),transparent)}.frontend-site:has(.mmt-home-hero) .travel-header .navbar-collapse{border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;background:rgba(28,57,41,.96)}.frontend-site .home-destinations-section .row{grid-template-columns:repeat(2,minmax(0,1fr))}.frontend-site .home-destination-card{min-height:280px}.frontend-site .home-hotels-section .container:has(> .mmt-hotel-card){grid-template-columns:repeat(2,minmax(0,1fr))}.frontend-site .mmt-home-hero{min-height:700px}}
+@media(max-width:575.98px){.frontend-site .mmt-home-hero{min-height:700px;padding:120px 0 80px}.frontend-site .mmt-home-hero h1{font-size:clamp(3.25rem,16vw,5rem)}.frontend-site .mmt-search-card{margin-top:30px}.frontend-site .mmt-offer-strip{gap:7px}.frontend-site .mmt-chip{font-size:.68rem}.frontend-site .home-destinations-section{padding:62px 0 48px}.frontend-site .home-destinations-section .row{gap:10px}.frontend-site .home-destination-card{min-height:220px}.frontend-site .home-destination-name{padding-inline:13px;font-size:1.25rem}.frontend-site .home-destination-link{padding-inline:13px;font-size:.72rem}.frontend-site .home-hotels-section .container:has(> .mmt-hotel-card){grid-template-columns:1fr}.frontend-site .home-hotels-section .mmt-img-wrap{height:220px}}
+
+/* Listing and detail pages share the same editorial image-first treatment */
+.frontend-site .listing-image-placeholder,.frontend-site .detail-image-placeholder{display:grid;width:100%;height:100%;min-height:190px;place-items:center;color:#73917d;background:linear-gradient(145deg,#e5ece5,#d7e1d8);font-size:2.4rem}
+.frontend-site .detail-image-placeholder{min-height:430px}
+.frontend-site .hotel-cover-image,.frontend-site .hotel-cover-placeholder{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frontend-site .hotel-cover-placeholder{display:grid;place-items:center;color:#dce6dd;background:linear-gradient(135deg,#294b38,#8aa08e);font-size:4rem}
+.frontend-site .mmt-hero .mmt-hero-top{position:relative;min-height:430px;display:flex;align-items:flex-end;overflow:hidden;background:#294b38}
+.frontend-site .mmt-hero .mmt-hero-top:after{display:none}
+.frontend-site .mmt-hero .mmt-hero-top>.container{position:relative;z-index:1;width:100%;padding-top:160px;padding-bottom:48px;color:#fff}
+.frontend-site .mmt-hero .mmt-hero-top h1,.frontend-site .mmt-hero .mmt-hero-top .mmt-hotel-info h1{color:#fff;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:500;letter-spacing:-.05em}
+.frontend-site .mmt-hero .mmt-breadcrumb,.frontend-site .mmt-hero .mmt-breadcrumb a,.frontend-site .mmt-hero .mmt-location-text{color:rgba(255,255,255,.85)}
+.frontend-site .mmt-sticky-bar{border-bottom:1px solid var(--travel-border);background:#fff;box-shadow:0 8px 24px rgba(35,75,58,.07)}
+.frontend-site .mmt-sticky-btn,.frontend-site .mmt-sticky-primary{border-radius:9px;background:var(--travel-forest)}
+.frontend-site .mmt-main{padding-top:35px;background:var(--travel-paper)}
+.frontend-site .mmt-card,.frontend-site .mmt-info-card,.frontend-site .mmt-related-card{border:1px solid var(--travel-border);border-radius:14px;background:#fff;box-shadow:0 7px 24px rgba(35,75,58,.055)}
+.frontend-site .mmt-card-header h2,.frontend-site .mmt-section-header h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.03em}
+.frontend-site .mmt-related-section{padding:70px 0;background:#f0f2ed}
+.frontend-site .detail-hero{padding:40px 0 0;background:var(--travel-paper)}
+.frontend-site .detail-gallery{overflow:hidden;border-radius:16px;background:#e5ece5;box-shadow:0 14px 38px rgba(35,75,58,.1)}
+.frontend-site .detail-gallery .gallery-main{min-height:430px;background:#dfe7df}
+.frontend-site .detail-gallery .main-image{width:100%;height:100%;min-height:430px;object-fit:cover}
+.frontend-site .detail-image-placeholder{min-height:430px}
+.frontend-site .detail-header{padding:36px 0 18px;background:var(--travel-paper)}
+.frontend-site .detail-title,.frontend-site .package-detail-header h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.04em}
+.frontend-site .detail-content{padding:28px 0 72px;background:var(--travel-paper)}
+.frontend-site .package-detail-content .content-card,.frontend-site .package-detail-content .info-card,.frontend-site .package-detail-content .price-card-sticky,.frontend-site .package-detail-content .booking-card{border:1px solid var(--travel-border);border-radius:14px;background:#fff;box-shadow:var(--travel-shadow)}
+.frontend-site .btn-book-now,.frontend-site .btn-related{border-radius:9px;color:#fff;background:var(--travel-forest)}
+.frontend-site .detail-badge,.frontend-site .related-duration{border-radius:999px}
+.frontend-site #mmtInfoCard1{display:none}
+@media(max-width:767.98px){.frontend-site .mmt-hero .mmt-hero-top{min-height:360px}.frontend-site .mmt-hero .mmt-hero-top>.container{padding-top:120px;padding-bottom:30px}.frontend-site .detail-gallery .gallery-main,.frontend-site .detail-gallery .main-image,.frontend-site .detail-image-placeholder{min-height:280px}.frontend-site .mmt-sticky-bar{position:sticky;bottom:0;top:auto;z-index:30}}

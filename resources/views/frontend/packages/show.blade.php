@@ -30,7 +30,7 @@
     <section class="detail-hero package-detail-hero">
         <div class="container">
             @php
-                $mainImage = $package->thumbnail ? asset('uploads/packages/'.$package->thumbnail) : 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=600&fit=crop';
+                $mainImage = $package->thumbnail ? asset('uploads/packages/'.$package->thumbnail) : null;
                 $galleryImages = [];
                 if(!empty($package->gallery_images)) {
                     if(is_string($package->gallery_images)) {
@@ -43,8 +43,16 @@
                     }
                 }
 
-                $allImages = [$mainImage];
-                foreach($galleryImages as $img) {
+                $galleryMainIsFirst = !$package->thumbnail && !empty($galleryImages);
+                if($galleryMainIsFirst) {
+                    $mainImage = asset('uploads/packages/gallery/'.$galleryImages[0]);
+                }
+
+                $allImages = $mainImage ? [$mainImage] : [];
+                foreach($galleryImages as $index => $img) {
+                    if($galleryMainIsFirst && $index === 0) {
+                        continue;
+                    }
                     $allImages[] = asset('uploads/packages/gallery/'.$img);
                 }
 
@@ -53,7 +61,11 @@
 
             <div class="detail-gallery {{ $hasGallery ? 'has-thumbs' : 'no-thumbs' }}">
                 <div class="gallery-main">
-                    <img src="{{ $mainImage }}" alt="{{ $package->package_name }}" id="mainGalleryImage" class="main-image">
+                    @if($mainImage)
+                        <img src="{{ $mainImage }}" alt="{{ $package->package_name }}" id="mainGalleryImage" class="main-image">
+                    @else
+                        <div class="detail-image-placeholder" id="mainGalleryImage" role="img" aria-label="No package image available"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></div>
+                    @endif
                     <div class="gallery-overlay">
                         @if(count($allImages) > 1)
                         <button class="btn-gallery-nav prev" onclick="changeMainImage(-1)">
@@ -76,10 +88,12 @@
                     <div class="thumb-item active" onclick="setMainImage('{{ $mainImage }}',this)">
                         <img src="{{ $mainImage }}" alt="Main">
                     </div>
-                    @foreach($galleryImages as $img)
+                    @foreach($galleryImages as $index => $img)
+                    @if(!$galleryMainIsFirst || $index !== 0)
                     <div class="thumb-item" onclick="setMainImage('{{ asset('uploads/packages/gallery/'.$img) }}',this)">
                         <img src="{{ asset('uploads/packages/gallery/'.$img) }}" alt="Gallery">
                     </div>
+                    @endif
                     @endforeach
                 </div>
                 @endif
@@ -127,22 +141,29 @@
                             <i class="fa-regular fa-clock"></i> {{ $package->duration }}
                         </span>
                         <span class="meta-divider"></span>
-                        <span class="meta-item">
-                            <i class="fa-solid fa-users"></i> Group: {{ $package->group_size ?? '2-15' }} People
-                        </span>
+                        @if($package->group_size)
+                            <span class="meta-item">
+                                <i class="fa-solid fa-users"></i> Group: {{ $package->group_size }} People
+                            </span>
+                        @endif
                         <span class="meta-divider"></span>
                         <span class="meta-item rating">
-                            @php $rating = $package->rating ?? 4.5; @endphp
-                            @for($i = 1; $i <= 5; $i++)
-                                @if($i <= floor($rating))
-                                    <i class="fa-solid fa-star"></i>
-                                @elseif($i - 0.5 <= $rating)
-                                    <i class="fa-solid fa-star-half-stroke"></i>
-                                @else
-                                    <i class="fa-regular fa-star"></i>
+                            @if((float) $package->rating > 0)
+                                @php $rating = (float) $package->rating; @endphp
+                                @for($i = 1; $i <= 5; $i++)
+                                    @if($i <= floor($rating))
+                                        <i class="fa-solid fa-star"></i>
+                                    @elseif($i - 0.5 <= $rating)
+                                        <i class="fa-solid fa-star-half-stroke"></i>
+                                    @else
+                                        <i class="fa-regular fa-star"></i>
+                                    @endif
+                                @endfor
+                                <strong>{{ number_format($rating, 1) }}</strong>
+                                @if($package->reviews_count)
+                                    ({{ number_format($package->reviews_count) }} reviews)
                                 @endif
-                            @endfor
-                            <strong>{{ $rating }}</strong> ({{ $package->reviews_count ?? rand(50,500) }} reviews)
+                            @endif
                         </span>
                     </div>
                 </div>
@@ -297,14 +318,14 @@
                                     <span class="day-number">{{ $index + 1 }}</span>
                                 </div>
                                 <div class="timeline-content">
-                                    <div class="timeline-header" onclick="toggleItinerary(this)">
+                                    <button type="button" class="timeline-header" id="itineraryToggle{{ $index }}" onclick="toggleItinerary(this)" aria-expanded="false" aria-controls="itineraryDay{{ $index }}">
                                         <div class="timeline-title-wrap">
                                             <h4 class="timeline-title">{{ $day['title'] ?? 'Day ' . ($index + 1) }}</h4>
                                             <span class="timeline-day">{{ $day['day'] ?? 'Day ' . ($index + 1) }}</span>
                                         </div>
                                         <i class="fa-solid fa-chevron-down toggle-icon"></i>
-                                    </div>
-                                    <div class="timeline-body">
+                                    </button>
+                                    <div class="timeline-body" id="itineraryDay{{ $index }}" role="region" aria-labelledby="itineraryToggle{{ $index }}">
                                         <div class="timeline-desc">
                                             {!! nl2br(e($day['description'] ?? 'Detailed itinerary for this day.')) !!}
                                         </div>
@@ -530,7 +551,7 @@
                             @if($related->thumbnail)
                             <img src="{{ asset('uploads/packages/'.$related->thumbnail) }}" alt="{{ $related->package_name }}">
                             @else
-                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=250&fit=crop" alt="{{ $related->package_name }}">
+                            <div class="listing-image-placeholder" aria-label="No package image available"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></div>
                             @endif
                             <span class="related-duration"><i class="fa-regular fa-clock"></i> {{ $related->duration }}</span>
                         </div>
@@ -658,8 +679,10 @@
         const body = header.nextElementSibling;
         const icon = header.querySelector('.toggle-icon');
         if(!body) return;
-        body.classList.toggle('open');
-        if(icon) icon.style.transform = body.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0)';
+        const isOpen = header.getAttribute('aria-expanded') !== 'true';
+        header.setAttribute('aria-expanded', String(isOpen));
+        body.classList.toggle('open', isOpen);
+        if(icon) icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
     }
 
     // ===== INCLUSIONS/EXCLUSIONS TABS =====

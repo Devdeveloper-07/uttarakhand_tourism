@@ -14,6 +14,7 @@
         <link rel="stylesheet" href="{{ asset('admin/css/dashboard-redesign.css') }}?v={{ filemtime(public_path('admin/css/dashboard-redesign.css')) }}">
     @endif
     @stack('styles')
+    <link rel="stylesheet" href="{{ asset('admin/css/premium-ui.css') }}?v={{ filemtime(public_path('admin/css/premium-ui.css')) }}">
 </head>
 <body class="admin-dashboard">
 

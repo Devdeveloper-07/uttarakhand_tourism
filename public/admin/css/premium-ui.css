@@ -1,0 +1,89 @@
+/* Shared admin and customer portal visual layer. Does not change controls or behavior. */
+body.admin-dashboard,body.user-dashboard{--admin-navy:#234b3a;--admin-blue:#315f49;--admin-bg:#f8f9f7;--admin-ink:#252b28;--admin-muted:#737b76;--admin-line:#e5e9e6;--admin-white:#fff;--admin-shadow:0 10px 28px rgba(35,75,58,.07);color:var(--admin-ink);background:var(--admin-bg);font-family:"DM Sans","Segoe UI",sans-serif}
+.admin-dashboard .wrapper,.user-dashboard .wrapper{background:var(--admin-bg)}
+.admin-dashboard .sidebar,.user-dashboard .sidebar{color:#e3ebe5;background:#234b3a;box-shadow:8px 0 28px rgba(28,59,43,.08)}
+.admin-dashboard .sidebar-brand,.user-dashboard .sidebar-brand{border-color:rgba(255,255,255,.13)}
+.admin-dashboard .brand-text span,.user-dashboard .brand-text span{color:#d2c09b}
+.admin-dashboard .sidebar-nav .nav-label,.user-dashboard .sidebar-nav .nav-label{color:#a9bdaf}
+.admin-dashboard .sidebar-nav li a,.user-dashboard .sidebar-nav li a{color:#d7e3da;transition:background .18s,color .18s}
+.admin-dashboard .sidebar-nav li a:hover,.admin-dashboard .sidebar-nav li.active a,.user-dashboard .sidebar-nav li a:hover,.user-dashboard .sidebar-nav li.active a{color:#fff;background:rgba(255,255,255,.11)}
+.admin-dashboard .sidebar-nav li.active a,.user-dashboard .sidebar-nav li.active a{box-shadow:inset 3px 0 #c9ae78}
+.admin-dashboard .logout-btn,.user-dashboard .logout-btn{color:#f0e9dd;background:rgba(255,255,255,.09)}
+.admin-dashboard .admin-navbar,.user-dashboard .user-navbar{border-bottom:1px solid var(--admin-line);background:rgba(255,255,255,.96);box-shadow:0 3px 15px rgba(35,75,58,.035)}
+.admin-dashboard .sidebar-toggle-btn,.user-dashboard .sidebar-toggle-btn{border-color:var(--admin-line);color:var(--admin-navy);background:#fff}
+.admin-dashboard .content,.user-dashboard .content{background:var(--admin-bg)}
+.admin-dashboard .page-title,.admin-dashboard h1,.admin-dashboard h2,.admin-dashboard h3,.admin-dashboard h4,.admin-dashboard h5,.user-dashboard .page-title,.user-dashboard h1,.user-dashboard h2,.user-dashboard h3,.user-dashboard h4,.user-dashboard h5{color:var(--admin-ink)}
+.admin-dashboard .page-subtitle,.user-dashboard .page-subtitle{color:var(--admin-muted)}
+.admin-dashboard .stat-card,.admin-dashboard .content-card,.admin-dashboard .welcome-card,.admin-dashboard .card,.admin-dashboard .table-responsive,.admin-dashboard .mini-stat,.admin-dashboard .form-section,.admin-dashboard .form-card,.admin-dashboard .detail-card,.user-dashboard .stat-card,.user-dashboard .content-card,.user-dashboard .welcome-card,.user-dashboard .card,.user-dashboard .table-responsive{border:1px solid var(--admin-line);border-radius:16px;background:#fff;box-shadow:var(--admin-shadow)}
+.admin-dashboard .stat-card:hover,.user-dashboard .stat-card:hover{box-shadow:0 15px 34px rgba(35,75,58,.11)}
+.admin-dashboard .stat-number,.admin-dashboard .mini-stat-info h4,.admin-dashboard .quick-stat .value,.user-dashboard .stat-number{color:var(--admin-navy)}
+.admin-dashboard .welcome-card{background:linear-gradient(110deg,#234b3a,#3d7055)}
+.admin-dashboard .welcome-card h3,.admin-dashboard .welcome-card p{color:#fff}
+.admin-dashboard .table,.user-dashboard .table{color:#354139}
+.admin-dashboard .table thead th,.user-dashboard .table thead th{border-color:var(--admin-line);color:#64736a;background:#f4f7f4}
+.admin-dashboard .table tbody td,.user-dashboard .table tbody td{border-color:#edf0ed}
+.admin-dashboard .table tbody tr:hover,.user-dashboard .table tbody tr:hover{background:#f8faf8}
+.admin-dashboard .btn-primary,.admin-dashboard .pagination .active .page-link,.user-dashboard .btn-primary,.user-dashboard .pagination .active .page-link{border-color:var(--admin-navy);background:var(--admin-navy)}
+.admin-dashboard .btn-primary:hover,.user-dashboard .btn-primary:hover{border-color:#193b2d;background:#193b2d}
+.admin-dashboard .btn,.user-dashboard .btn{border-radius:9px}
+.admin-dashboard .form-control,.admin-dashboard .form-select,.user-dashboard .form-control,.user-dashboard .form-select{border-color:#dce3dd;border-radius:9px}
+.admin-dashboard .form-control:focus,.admin-dashboard .form-select:focus,.user-dashboard .form-control:focus,.user-dashboard .form-select:focus{border-color:#84a591;box-shadow:0 0 0 3px rgba(35,75,58,.11)}
+.admin-dashboard .stat-icon,.admin-dashboard .mini-stat-icon,.admin-dashboard .quick-icon,.user-dashboard .stat-icon{color:var(--admin-navy);background:#e8efea}
+.admin-dashboard .quick-action-item{border-color:var(--admin-line);background:#fff}
+.admin-dashboard .search-box{border-color:var(--admin-line);background:#fff}
+.admin-dashboard .dropdown-menu,.user-dashboard .dropdown-menu{border-color:var(--admin-line);box-shadow:0 12px 30px rgba(35,75,58,.1)}
+.admin-dashboard .pagination .page-link,.user-dashboard .pagination .page-link{color:var(--admin-navy)}
+.admin-dashboard .form-section h5,.admin-dashboard .form-card h5,.admin-dashboard .card-header-custom h5{color:var(--admin-ink)}
+.admin-dashboard .info-box,.admin-dashboard .description-box,.admin-dashboard .quick-stat{border-color:var(--admin-line);background:#f7f9f7}
+.admin-dashboard .info-box>i,.admin-dashboard .record-detail-page .info-icon{color:var(--admin-navy)}
+.admin-dashboard .record-detail-page .info-item,.admin-dashboard .record-detail-page .hotel-main-image{border-color:var(--admin-line)}
+.admin-dashboard .status-option{border-color:var(--admin-line)}
+.admin-dashboard :focus-visible,.user-dashboard :focus-visible{outline:3px solid rgba(185,154,98,.5);outline-offset:3px}
+@media(max-width:991.98px){.admin-dashboard .sidebar.active,.user-dashboard .sidebar.active{box-shadow:12px 0 32px rgba(20,45,31,.22)}}
+@media(max-width:575.98px){.admin-dashboard .content,.user-dashboard .content{padding:18px 12px}.admin-dashboard .table-responsive,.user-dashboard .table-responsive{max-width:100%}}
+
+/* New operations workspace visual system */
+.admin-dashboard .sidebar,.user-dashboard .sidebar{width:276px;background:#1f4031}
+.admin-dashboard .main{margin-left:276px}
+.admin-dashboard .sidebar-brand,.user-dashboard .sidebar-brand{min-height:92px;padding-inline:24px}
+.admin-dashboard .sidebar-brand .welcome-icon,.user-dashboard .sidebar-brand .welcome-icon{display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#e5d6b9;background:rgba(255,255,255,.08)}
+.admin-dashboard .sidebar-nav,.user-dashboard .sidebar-nav{padding:22px 16px}
+.admin-dashboard .sidebar-nav .nav-label,.user-dashboard .sidebar-nav .nav-label{margin:14px 12px 9px;font-size:.65rem;letter-spacing:.16em}
+.admin-dashboard .sidebar-nav li a,.user-dashboard .sidebar-nav li a{min-height:46px;border-radius:9px;padding-inline:13px;font-size:.86rem}
+.admin-dashboard .sidebar-nav li.active a,.user-dashboard .sidebar-nav li.active a{background:rgba(255,255,255,.13);box-shadow:inset 3px 0 #c4a96f}
+.admin-dashboard .wrapper.sidebar-collapsed .sidebar{width:82px}
+.admin-dashboard .wrapper.sidebar-collapsed .main{margin-left:82px}
+.admin-dashboard .admin-navbar,.user-dashboard .user-navbar{height:78px;padding-inline:clamp(12px,2vw,28px)}
+.admin-dashboard .content,.user-dashboard .content{padding:32px clamp(20px,3.2vw,48px)}
+.admin-dashboard .dashboard-container,.user-dashboard .dashboard-container{max-width:1500px;margin-inline:auto}
+.admin-dashboard .page-header{margin-bottom:28px}
+.admin-dashboard .page-title,.user-dashboard .page-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:500;letter-spacing:-.045em}
+.admin-dashboard .page-subtitle{margin-top:8px;font-size:.9rem}
+.admin-dashboard .stat-card,.admin-dashboard .mini-stat{min-height:118px;padding:22px}
+.admin-dashboard .stat-icon{width:48px;height:48px;border-radius:13px}
+.admin-dashboard .stat-number{font-size:1.9rem;font-weight:650;letter-spacing:-.045em}
+.admin-dashboard .stat-label{font-size:.82rem}
+.admin-dashboard .welcome-card{position:relative;overflow:hidden;border:0;border-radius:16px;padding:32px;background:linear-gradient(115deg,#234b3a,#365e48)}
+.admin-dashboard .welcome-card:after{position:absolute;right:-50px;bottom:-120px;width:360px;height:360px;border:1px solid rgba(255,255,255,.1);border-radius:50%;content:"";box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025)}
+.admin-dashboard .welcome-content,.admin-dashboard .welcome-actions{position:relative;z-index:1}
+.admin-dashboard .welcome-card h3{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;font-weight:500}
+.admin-dashboard .content-card,.admin-dashboard .card,.admin-dashboard .table-responsive{border-radius:13px;box-shadow:0 5px 20px rgba(35,75,58,.045)}
+.admin-dashboard .card-header-custom{min-height:62px;padding:18px 21px}
+.admin-dashboard .card-header-custom h5{font-size:.95rem;font-weight:700}
+.admin-dashboard .card-header-custom h5 i{margin-right:7px;color:#8c7043}
+.admin-dashboard .table thead th{padding:14px 16px;font-size:.68rem;letter-spacing:.09em}
+.admin-dashboard .table tbody td{padding:15px 16px;font-size:.85rem}
+.admin-dashboard .btn{min-height:38px;padding-inline:14px;font-size:.81rem}
+.admin-dashboard .btn-primary{background:#234b3a}
+.admin-dashboard .btn-primary:hover{background:#193b2d}
+.admin-dashboard .modern-form .form-control,.admin-dashboard .modern-form .form-select,.admin-dashboard .form-control,.admin-dashboard .form-select{min-height:46px;border-color:#dfe4de;border-radius:8px;background-color:#fff}
+.admin-dashboard .form-section,.admin-dashboard .form-card{border-radius:13px;padding:24px;background:#fff}
+.admin-dashboard .card-body-custom{padding:22px}
+.admin-dashboard .search-box{min-height:42px;border-radius:8px}
+.admin-dashboard .dropdown-menu{border-radius:11px}
+.admin-dashboard .pagination .active .page-link{background:#234b3a}
+.admin-dashboard .dashboard-overview-row{align-items:start}
+.admin-dashboard .progress{height:7px;border-radius:20px;background:#edf1ec}
+.admin-dashboard .progress-bar{border-radius:20px;background:#557b61}
+@media(max-width:991.98px){.admin-dashboard .main{margin-left:0}.admin-dashboard .sidebar{width:276px}.admin-dashboard .content,.user-dashboard .content{padding:24px 18px}}
+@media(max-width:575.98px){.admin-dashboard .welcome-card{padding:24px 20px}.admin-dashboard .stat-card,.admin-dashboard .mini-stat{min-height:90px;padding:14px}.admin-dashboard .admin-navbar{height:66px}}

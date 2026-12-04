@@ -187,28 +187,30 @@
         @forelse($hotels as $hotel)
             @php
                 $nightPrice = $hotel->price ?? $hotel->starting_price ?? 0;
-                $originalPrice = $nightPrice * 1.3;
             @endphp
             <article class="mmt-hotel-card">
                 <div class="mmt-img-wrap">
                     @if($hotel->thumbnail)
                         <img src="{{ asset('uploads/hotels/'.$hotel->thumbnail) }}" alt="{{ $hotel->hotel_name }}" loading="lazy">
                     @else
-                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop" alt="{{ $hotel->hotel_name }}">
+                        <div class="listing-image-placeholder" aria-label="No hotel image available"><i class="fa-solid fa-hotel" aria-hidden="true"></i></div>
                     @endif
                 </div>
                 <div class="mmt-card-body">
                     <h4>{{ $hotel->hotel_name }}</h4>
                     <div class="mmt-meta"><i class="fa-solid fa-location-dot"></i> {{ $hotel->location }}</div>
                     <p>{!! \Illuminate\Support\Str::limit(strip_tags($hotel->description), 120) !!}</p>
-                    <div class="mmt-amenities">
-                        <span>WiFi</span><span>Parking</span><span>Restaurant</span>
-                    </div>
+                    @if($hotel->amenities->isNotEmpty())
+                        <div class="mmt-amenities">
+                            @foreach($hotel->amenities->take(4) as $amenity)
+                                <span>{{ $amenity->name }}</span>
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
                 <div class="mmt-card-price">
-                    <div class="mmt-rating">{{ number_format($hotel->rating ?? 4.5, 1) }}/5</div>
-                    @if($originalPrice > 0)
-                        <div class="mmt-old">₹{{ number_format($originalPrice) }}</div>
+                    @if((float) $hotel->rating > 0)
+                        <div class="mmt-rating">{{ number_format($hotel->rating, 1) }}/5</div>
                     @endif
                     <div class="mmt-price">₹{{ number_format($nightPrice) }}</div>
                     <span class="mmt-unit">per night + taxes</span>
