@@ -1,5 +1,7 @@
 @extends('frontend.layouts.app')
 
+@section('body_class', 'page-hotels')
+
 @section('title', 'Hotels')
 
 @section('content')
@@ -12,10 +14,10 @@
     <div class="container hero-content">
         <div class="hero-tag">
             <span class="tag-line"></span>
-            <span>Luxury Stays</span>
+            <span>Hotels &amp; stays</span>
         </div>
-        <h1 class="hero-title">Find Your Perfect <em>Hotel</em></h1>
-        <p class="hero-subtitle">Handpicked premium hotels across the Himalayas</p>
+        <h1 class="hero-title">Stay well in <em>the hills</em></h1>
+        <p class="hero-subtitle">Quiet, comfortable stays across Uttarakhand — chosen with care.</p>
         <div class="hero-divider">
             <span></span>
             <i class="fa-solid fa-mountain-sun"></i>
@@ -105,8 +107,8 @@
                         <div class="trust-icon">
                             <i class="fa-solid fa-tag"></i>
                         </div>
-                        <div class="trust-title">Best Price</div>
-                        <div class="trust-desc">Guaranteed deals</div>
+                        <div class="trust-title">Clear pricing</div>
+                        <div class="trust-desc">No hidden steps</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
@@ -123,8 +125,8 @@
                         <div class="trust-icon">
                             <i class="fa-solid fa-gem"></i>
                         </div>
-                        <div class="trust-title">Premium Quality</div>
-                        <div class="trust-desc">Top experiences</div>
+                        <div class="trust-title">Thoughtful stays</div>
+                        <div class="trust-desc">Chosen for comfort</div>
                     </div>
                 </div>
             </div>
@@ -178,10 +180,10 @@
         <!-- Section Header -->
         <div class="section-header text-center">
             <span class="section-tag">
-                <i class="fa-solid fa-fire"></i> Premium Stays
+                Selected stays
             </span>
-            <h2 class="section-title">Our Best Hotels</h2>
-            <p class="section-desc">Handpicked hotels for an unforgettable stay in the Himalayas</p>
+            <h2 class="section-title">Hotels to consider</h2>
+            <p class="section-desc">Compare location, amenities and starting prices at a glance.</p>
         </div>
 
         @forelse($hotels as $hotel)
@@ -225,7 +227,7 @@
                         'id' => $hotel->id,
                         'check_in' => request('check_in'),
                         'check_out' => request('check_out'),
-                    ]) }}" class="mmt-book">BOOK NOW</a>
+                    ]) }}" class="mmt-book">View stay</a>
                 </div>
             </article>
         @empty
@@ -251,8 +253,8 @@
         <div class="newsletter-box">
             <div class="row align-items-center">
                 <div class="col-lg-7">
-                    <h3>Get Exclusive Hotel Deals</h3>
-                    <p>Subscribe to receive special offers and discounts directly in your inbox.</p>
+                    <h3>Travel notes, occasionally</h3>
+                    <p>New stays and seasonal journeys, sent only when there is something worth sharing.</p>
                 </div>
                 <div class="col-lg-5">
                     <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">

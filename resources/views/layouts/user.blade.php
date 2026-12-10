@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="{{ asset('user/css/main.css') }}?v={{ filemtime(public_path('user/css/main.css')) }}">
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('admin/css/premium-ui.css') }}?v={{ filemtime(public_path('admin/css/premium-ui.css')) }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/dashboard-sober.css') }}?v={{ filemtime(public_path('admin/css/dashboard-sober.css')) }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/dashboard-v2.css') }}?v={{ filemtime(public_path('admin/css/dashboard-v2.css')) }}">
 </head>
 
 <body class="user-dashboard">
@@ -83,6 +85,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{{ asset('user/js/user.js') }}"></script>
+    <script src="{{ asset('user/js/user.js') }}?v={{ filemtime(public_path('user/js/user.js')) }}"></script>
 </body>
 </html>

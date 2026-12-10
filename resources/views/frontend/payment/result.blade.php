@@ -1,5 +1,7 @@
 @extends('frontend.layouts.app')
 
+@section('body_class', 'page-checkout')
+
 @section('title', 'Booking payment status')
 
 @section('content')

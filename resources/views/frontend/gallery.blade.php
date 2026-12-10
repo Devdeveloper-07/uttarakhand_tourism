@@ -1,5 +1,7 @@
 @extends('frontend.layouts.app')
 
+@section('body_class', 'page-gallery')
+
 @section('title', 'Photo Gallery')
 
 @push('styles')
@@ -19,8 +21,8 @@
             <span class="banner-label">
                 <i class="fa-solid fa-camera"></i> Visual Journey
             </span>
-            <h1>Photo Gallery</h1>
-            <p>Explore the breathtaking beauty of Uttarakhand through our curated collection</p>
+            <h1>Uttarakhand, in frames</h1>
+            <p>Temples at dawn, lakes in the evening, and the roads in between.</p>
             <div class="divider"></div>
         </div>
     </div>

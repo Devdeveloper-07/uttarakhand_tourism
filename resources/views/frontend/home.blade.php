@@ -1,5 +1,7 @@
 @extends('frontend.layouts.app')
 
+@section('body_class', 'page-home')
+
 @section('title', 'Book Hotels & Holiday Packages in Uttarakhand')
 
 @section('content')
@@ -43,7 +45,7 @@
                         </select>
                     </div>
                     <div class="col-lg-2">
-                        <button type="submit" class="mmt-search-btn">SEARCH</button>
+                        <button type="submit" class="mmt-search-btn">Search</button>
                     </div>
                 </div>
             </form>
@@ -75,17 +77,17 @@
                         </select>
                     </div>
                     <div class="col-lg-2">
-                        <button type="submit" class="mmt-search-btn">SEARCH</button>
+                        <button type="submit" class="mmt-search-btn">Search</button>
                     </div>
                 </div>
             </form>
         </div>
 
         <div class="mmt-offer-strip">
-            <span class="mmt-chip"><i class="fa-solid fa-tag"></i> Best hotel deals</span>
+            <span class="mmt-chip"><i class="fa-solid fa-tag"></i> Curated stays</span>
             <span class="mmt-chip"><i class="fa-solid fa-mountain-sun"></i> Char Dham packages</span>
             <span class="mmt-chip"><i class="fa-solid fa-shield-halved"></i> Verified stays</span>
-            <span class="mmt-chip"><i class="fa-solid fa-headset"></i> 24x7 booking support</span>
+            <span class="mmt-chip"><i class="fa-solid fa-headset"></i> Booking support</span>
         </div>
     </div>
 </section>
@@ -115,7 +117,7 @@
                 <h2>Find your kind of mountains</h2>
                 <p>Choose a destination and explore available trips.</p>
             </div>
-            <a href="{{ route('packages') }}" class="mmt-link">ALL PACKAGES</a>
+            <a href="{{ route('packages') }}" class="mmt-link">All packages</a>
         </div>
         <div class="row g-3">
             @foreach($destinations->take(4) as $destination)
@@ -158,7 +160,7 @@
                 <span class="home-section-kicker">STAYS WORTH THE JOURNEY</span><h2>Find your place in the hills</h2>
                 <p>Compare stays, ratings and starting prices</p>
             </div>
-            <a href="{{ route('hotels') }}" class="mmt-link">VIEW ALL</a>
+            <a href="{{ route('hotels') }}" class="mmt-link">View all</a>
         </div>
 
         @forelse($featuredHotels as $hotel)
@@ -190,7 +192,7 @@
                     <span class="mmt-unit">Starting from</span>
                     <div class="mmt-price">₹{{ number_format($hotel->starting_price ?? 0) }}</div>
                     <span class="mmt-unit">per night</span>
-                    <a href="{{ route('hotel.details', $hotel->id) }}" class="mmt-book">BOOK NOW</a>
+                    <a href="{{ route('hotel.details', $hotel->id) }}" class="mmt-book">View stay</a>
                 </div>
             </article>
         @empty
@@ -206,7 +208,7 @@
                 <h2>Holiday packages</h2>
                 <p>Pilgrimage, hills and complete Uttarakhand trips</p>
             </div>
-            <a href="{{ route('packages') }}" class="mmt-link">VIEW ALL</a>
+            <a href="{{ route('packages') }}" class="mmt-link">View all</a>
         </div>
         <div class="row g-4">
             @forelse($featuredPackages as $package)
@@ -234,7 +236,7 @@
                                     <div class="mmt-unit">Per person</div>
                                     <div class="mmt-price" style="font-size:22px;">₹{{ number_format($package->booking_price) }}</div>
                                 </div>
-                                <a href="{{ route('package.details', $package->id) }}" class="mmt-book">VIEW</a>
+                                <a href="{{ route('package.details', $package->id) }}" class="mmt-book">View trip</a>
                             </div>
                         </div>
                     </div>
@@ -294,7 +296,7 @@
                 <h2>Travel gallery</h2>
                 <p>Moments from hills, temples and lakes of Uttarakhand</p>
             </div>
-            <a href="{{ route('gallery') }}" class="mmt-link">SEE MORE</a>
+            <a href="{{ route('gallery') }}" class="mmt-link">View gallery</a>
         </div>
         <div class="row g-3">
             @forelse($galleries as $gallery)
@@ -318,7 +320,7 @@
     </div>
 </section>
 
-<section id="testimonials-section" class="mmt-section" style="background:#fff;">
+<section id="testimonials-section" class="mmt-section">
     <div class="container">
         <div class="mmt-section-head">
             <div>
@@ -368,7 +370,7 @@
                 <p>Search hotels and holiday packages, then book in a few steps.</p>
             </div>
             <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <a href="{{ route('hotels') }}" id="btn-cta" class="mmt-book">SEARCH HOTELS</a>
+                <a href="{{ route('hotels') }}" id="btn-cta" class="mmt-book">Explore hotels</a>
             </div>
         </div>
     </div>

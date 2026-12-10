@@ -1,5 +1,7 @@
     @extends('frontend.layouts.app')
 
+    @section('body_class', 'page-package-detail')
+
     @section('title',' Tour Package')
 
     @push('styles')

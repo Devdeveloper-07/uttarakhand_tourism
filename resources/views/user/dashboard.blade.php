@@ -10,7 +10,7 @@
         <div class="page-header">
             <div>
                 <h2 class="page-title">
-                    Welcome, {{ auth()->user()->name }} 👋
+                    Welcome, {{ auth()->user()->name }}
                 </h2>
                 <p class="page-subtitle">
                     Manage your bookings, profile and explore Uttarakhand Travels.
@@ -96,11 +96,10 @@
             <div class="row align-items-center">
                 <div class="col-lg-8">
                     <h3>
-                        Welcome Back, {{ auth()->user()->name }} 🌄
+                        Plan your next trip
                     </h3>
                     <p>
-                        Explore the beauty of Uttarakhand. Book hotels, discover tour packages and manage all your trips
-                        from one place.
+                        Browse hotels and tour packages across Uttarakhand, and keep all your bookings in one place.
                     </p>
                 </div>
                 <div class="col-lg-4 text-end">

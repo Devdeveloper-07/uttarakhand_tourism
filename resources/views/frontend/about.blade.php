@@ -1,5 +1,7 @@
 @extends('frontend.layouts.app')
 
+@section('body_class', 'page-about')
+
 @section('title', 'About Us')
 
 @section('content')
@@ -16,8 +18,8 @@
                 <i class="fa-solid fa-mountain-sun"></i>
                 Discover Dev Bhoomi
             </span>
-            <h1 class="about-title">About Us</h1>
-            <p class="about-subtitle">Experience the divine beauty and spiritual essence of Uttarakhand with world-class hospitality</p>
+            <h1 class="about-title">A small team,<br>based in the hills</h1>
+            <p class="about-subtitle">We live here, we travel these roads ourselves, and we plan trips the way we would for our own family.</p>
             <div class="about-divider">
                 <span></span>
                 <i class="fa-solid fa-om"></i>
@@ -68,7 +70,7 @@
                     <span class="about-section-tag">
                         <i class="fa-solid fa-circle-info"></i> About Us
                     </span>
-                    <h2 class="about-heading">Welcome To Uttarakhand Travels</h2>
+                    <h2 class="about-heading">Namaste, we are Uttarakhand Travels</h2>
                     <p class="about-lead">
                         Uttarakhand Travels is dedicated to providing unforgettable travel experiences across the beautiful state of Uttarakhand.
                     </p>

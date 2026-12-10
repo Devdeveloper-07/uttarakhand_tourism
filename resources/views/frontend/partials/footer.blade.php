@@ -7,8 +7,8 @@
                     <div class="newsletter-content">
                         <i class="fa-solid fa-paper-plane"></i>
                         <div>
-                            <h4>Subscribe to Our Newsletter</h4>
-                            <p>Get exclusive deals and travel updates directly in your inbox.</p>
+                            <h4>Travel notes, occasionally</h4>
+                            <p>New stays and seasonal journeys — only when there is something worth sharing.</p>
                         </div>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                             </div>
                         </a>
                         <p class="footer-desc">
-                            Discover the untouched beauty of Uttarakhand with premium hotels, curated tour packages, and unforgettable Himalayan experiences.
+                            Calm stays and considered journeys across Uttarakhand, from sacred dhams to quiet hill towns.
                         </p>
                         <div class="footer-contact-mini">
                             <div class="contact-item">

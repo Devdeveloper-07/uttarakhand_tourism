@@ -1,0 +1,456 @@
+/*
+|--------------------------------------------------------------------------
+| Uttarakhand Travels — Dashboard v2 (admin + user)
+|--------------------------------------------------------------------------
+| Fresh panel design: light warm sidebar with a pine active pill, photo
+| welcome banner, soft white cards on a warm grey workspace. Loaded after
+| dashboard-sober.css in layouts/admin.blade.php and layouts/user.blade.php.
+| Visual only — no markup or behaviour changes.
+*/
+
+:root {
+    --dv-ivory: #f7f4ee;
+    --dv-paper: #fffdf8;
+    --dv-pine: #173a30;
+    --dv-pine-2: #1f4a3c;
+    --dv-pine-3: #0f2b23;
+    --dv-gold: #a9824f;
+    --dv-sage: #e9eee9;
+    --dv-ink: #202824;
+    --dv-muted: #6f7a73;
+    --dv-line: #e4ddcd;
+    --dv-line-soft: #ede7d9;
+    --dv-serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --dv-shadow: 0 14px 36px rgba(23, 58, 48, .08);
+}
+
+body.admin-body,
+body.user-body { background: #f3f1ea !important; color: var(--dv-ink); }
+
+/* ---------------------------------------------------------- Light sidebar */
+.sidebar {
+    background: var(--dv-paper) !important;
+    border-right: 1px solid var(--dv-line);
+    box-shadow: none !important;
+}
+
+.sidebar-header {
+    padding: 1.35rem 1.25rem 1.1rem !important;
+    border-bottom: 1px solid var(--dv-line-soft) !important;
+    background: transparent !important;
+    text-align: left !important;
+}
+.sidebar-header .logo-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 .65rem;
+    border-radius: 50%;
+    background: var(--dv-pine) !important;
+    color: #f3e7d3 !important;
+    font-size: 17px;
+}
+.sidebar-header h4,
+.sidebar-header .logo-text {
+    margin: 0;
+    color: var(--dv-pine-3) !important;
+    font-family: var(--dv-serif);
+    font-size: 1.22rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.sidebar-header p,
+.sidebar-header small {
+    color: var(--dv-gold) !important;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+}
+
+.sidebar-menu { padding: .9rem .8rem 1.2rem !important; }
+.sidebar-menu .menu-label,
+.sidebar-menu .nav-label {
+    padding: 1rem .7rem .45rem;
+    color: #9aa39c !important;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.sidebar-menu .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 3px;
+    padding: .68rem .8rem !important;
+    border-radius: 10px !important;
+    color: #46534b !important;
+    font-size: .925rem;
+    font-weight: 550;
+}
+.sidebar-menu .nav-link i {
+    width: 20px;
+    color: #8a948c !important;
+    font-size: 15px;
+    text-align: center;
+}
+.sidebar-menu .nav-link:hover {
+    background: var(--dv-sage) !important;
+    color: var(--dv-pine-3) !important;
+}
+.sidebar-menu .nav-link:hover i { color: var(--dv-pine) !important; }
+.sidebar-menu .nav-link.active {
+    background: var(--dv-pine) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 20px rgba(23, 58, 48, .22);
+}
+.sidebar-menu .nav-link.active i { color: #e6cf9f !important; }
+.sidebar-menu .nav-link .badge {
+    margin-left: auto;
+    border-radius: 999px;
+    background: var(--dv-gold) !important;
+    color: #fff !important;
+    font-size: .7rem;
+}
+
+.sidebar-user,
+.sidebar-footer {
+    margin: 0 .8rem 1rem;
+    padding: .85rem .9rem !important;
+    border: 1px solid var(--dv-line-soft);
+    border-radius: 14px;
+    background: var(--dv-ivory) !important;
+    color: var(--dv-ink) !important;
+}
+.sidebar-user .user-name,
+.sidebar-footer .user-name { color: var(--dv-pine-3) !important; font-weight: 650; }
+.sidebar-user .user-role,
+.sidebar-footer .user-role { color: var(--dv-muted) !important; font-size: .8rem; }
+
+/* ---------------------------------------------------------------- Topbar */
+.main-content { background: #f3f1ea !important; }
+.topbar {
+    border-bottom: 1px solid var(--dv-line-soft) !important;
+    background: rgba(247, 244, 238, .92) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: none !important;
+}
+.topbar .page-title,
+.topbar h5 {
+    color: var(--dv-pine-3) !important;
+    font-family: var(--dv-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+.topbar .search-box input,
+.topbar .form-control {
+    border: 1px solid var(--dv-line) !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+}
+.topbar .icon-btn,
+.topbar .notification-btn {
+    border: 1px solid var(--dv-line-soft) !important;
+    border-radius: 50% !important;
+    background: #fff !important;
+    color: var(--dv-pine) !important;
+}
+.topbar .user-avatar,
+.topbar .avatar {
+    border-radius: 50% !important;
+    background: var(--dv-pine) !important;
+    color: #f3e7d3 !important;
+}
+
+/* -------------------------------------------------------- Welcome banner */
+.welcome-banner {
+    position: relative;
+    overflow: hidden;
+    border: 0 !important;
+    border-radius: 20px !important;
+    background:
+        linear-gradient(90deg, rgba(10, 31, 25, .92), rgba(10, 31, 25, .62) 58%, rgba(10, 31, 25, .22)),
+        url('../../assets/image/about.png') center 42% / cover no-repeat !important;
+    color: #fff !important;
+    box-shadow: var(--dv-shadow);
+}
+.welcome-banner h2,
+.welcome-banner h3 { color: #fff !important; font-family: var(--dv-serif); font-weight: 600; }
+.welcome-banner p { color: rgba(255, 255, 255, .78) !important; }
+.welcome-banner .welcome-icon {
+    border: 1px solid rgba(255, 255, 255, .28);
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, .12) !important;
+    color: #e6cf9f !important;
+}
+
+/* ------------------------------------------------------------------ Cards */
+.stat-card,
+.dashboard-card,
+.card {
+    border: 1px solid var(--dv-line-soft) !important;
+    border-radius: 16px !important;
+    background: var(--dv-paper) !important;
+    box-shadow: 0 6px 22px rgba(23, 58, 48, .05) !important;
+}
+.stat-card { position: relative; overflow: hidden; }
+.stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--dv-gold);
+}
+.stat-card .stat-icon,
+.stat-icon {
+    border-radius: 50% !important;
+    background: var(--dv-sage) !important;
+    color: var(--dv-pine) !important;
+}
+.stat-card .stat-value,
+.stat-value {
+    color: var(--dv-pine-3) !important;
+    font-family: var(--dv-serif);
+    font-weight: 600;
+}
+.stat-card .stat-label,
+.stat-label {
+    color: var(--dv-muted) !important;
+    font-size: .78rem;
+    font-weight: 650;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.card-header {
+    border-bottom: 1px solid var(--dv-line-soft) !important;
+    background: transparent !important;
+}
+.card-header h5,
+.card-header h6,
+.card-title {
+    color: var(--dv-pine-3) !important;
+    font-family: var(--dv-serif);
+    font-weight: 600;
+}
+.card-header i { color: var(--dv-gold) !important; }
+
+/* ----------------------------------------------------------------- Tables */
+.table { color: var(--dv-ink); }
+.table thead th {
+    border-bottom: 1px solid var(--dv-line) !important;
+    background: var(--dv-sage) !important;
+    color: var(--dv-pine-3) !important;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+.table tbody td { border-bottom: 1px solid var(--dv-line-soft) !important; vertical-align: middle; }
+.table tbody tr:hover { background: #fbf9f4 !important; }
+
+/* ------------------------------------------------------- Badges & buttons */
+.badge { border-radius: 999px !important; font-weight: 650; }
+.badge.bg-success,
+.status-confirmed { background: #e2efe4 !important; color: #27613a !important; }
+.badge.bg-warning,
+.status-pending { background: #f6ecd7 !important; color: #8a6420 !important; }
+.badge.bg-danger,
+.status-cancelled { background: #f7e3e0 !important; color: #9c3a30 !important; }
+.badge.bg-info,
+.badge.bg-primary { background: var(--dv-sage) !important; color: var(--dv-pine) !important; }
+
+.btn { border-radius: 10px !important; font-weight: 600; }
+.btn-primary,
+.btn-success {
+    border-color: var(--dv-pine) !important;
+    background: var(--dv-pine) !important;
+    color: #fff !important;
+}
+.btn-primary:hover,
+.btn-success:hover { background: var(--dv-pine-2) !important; }
+.btn-outline-primary {
+    border-color: var(--dv-pine) !important;
+    color: var(--dv-pine) !important;
+}
+.btn-outline-primary:hover { background: var(--dv-pine) !important; color: #fff !important; }
+.btn-light,
+.btn-outline-secondary {
+    border-color: var(--dv-line) !important;
+    background: #fff !important;
+    color: var(--dv-ink) !important;
+}
+
+/* ------------------------------------------------------------------ Forms */
+.form-control,
+.form-select {
+    border: 1px solid var(--dv-line) !important;
+    border-radius: 10px !important;
+    background: #fff;
+}
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--dv-pine) !important;
+    box-shadow: 0 0 0 3px rgba(23, 58, 48, .13) !important;
+}
+.form-label { color: #46534b; font-size: .88rem; font-weight: 600; }
+
+/* ------------------------------------------------------------- Pagination */
+.pagination .page-link {
+    margin-inline: 2px;
+    border: 1px solid var(--dv-line-soft) !important;
+    border-radius: 9px !important;
+    color: var(--dv-pine) !important;
+    background: #fff;
+}
+.pagination .page-item.active .page-link {
+    border-color: var(--dv-pine) !important;
+    background: var(--dv-pine) !important;
+    color: #fff !important;
+}
+
+/* ------------------------------------------------------------------ Modal */
+.modal-content { border: 0 !important; border-radius: 18px !important; overflow: hidden; }
+.modal-header { border-bottom: 1px solid var(--dv-line-soft) !important; background: var(--dv-ivory); }
+.modal-title { color: var(--dv-pine-3); font-family: var(--dv-serif); font-weight: 600; }
+
+/* ----------------------------------------------------------------- Mobile */
+@media (max-width: 991.98px) {
+    .sidebar { box-shadow: 18px 0 44px rgba(15, 43, 35, .18) !important; }
+    .welcome-banner { border-radius: 16px !important; }
+    .stat-card, .dashboard-card, .card { border-radius: 14px !important; }
+}
+
+/* ------------------------------------------------- Correct panel selectors
+   (body.admin-dashboard / body.user-dashboard, .sidebar-brand, .sidebar-nav) */
+body.admin-dashboard,
+body.user-dashboard { background: #f3f1ea !important; }
+
+body.admin-dashboard .sidebar,
+body.user-dashboard .sidebar {
+    background: var(--dv-paper) !important;
+    border-right: 1px solid var(--dv-line);
+    box-shadow: none !important;
+}
+body.admin-dashboard .sidebar-brand,
+body.user-dashboard .sidebar-brand {
+    border-bottom: 1px solid var(--dv-line-soft) !important;
+    background: transparent !important;
+    color: var(--dv-ink) !important;
+}
+body.admin-dashboard .sidebar-brand .brand-name,
+body.user-dashboard .sidebar-brand .brand-name,
+body.admin-dashboard .sidebar-brand h4,
+body.user-dashboard .sidebar-brand h4 { color: var(--dv-pine-3) !important; }
+body.admin-dashboard .sidebar-brand .brand-sub,
+body.user-dashboard .sidebar-brand .brand-sub,
+body.admin-dashboard .sidebar-brand small,
+body.user-dashboard .sidebar-brand small { color: var(--dv-gold) !important; }
+body.admin-dashboard .sidebar-brand .welcome-icon,
+body.user-dashboard .sidebar-brand .welcome-icon {
+    border-radius: 50% !important;
+    background: var(--dv-pine) !important;
+    color: #f3e7d3 !important;
+}
+
+body.admin-dashboard .sidebar-nav .nav-label,
+body.user-dashboard .sidebar-nav .nav-label { color: #9aa39c !important; }
+body.admin-dashboard .sidebar-nav li a,
+body.user-dashboard .sidebar-nav li a {
+    border-radius: 10px !important;
+    color: #46534b !important;
+    background: transparent !important;
+}
+body.admin-dashboard .sidebar-nav li a .nav-icon,
+body.user-dashboard .sidebar-nav li a .nav-icon,
+body.admin-dashboard .sidebar-nav li a i,
+body.user-dashboard .sidebar-nav li a i { color: #8a948c !important; }
+body.admin-dashboard .sidebar-nav li a:hover,
+body.user-dashboard .sidebar-nav li a:hover {
+    background: var(--dv-sage) !important;
+    color: var(--dv-pine-3) !important;
+}
+body.admin-dashboard .sidebar-nav li a:hover .nav-icon,
+body.user-dashboard .sidebar-nav li a:hover .nav-icon { color: var(--dv-pine) !important; }
+body.admin-dashboard .sidebar-nav li.active a,
+body.user-dashboard .sidebar-nav li.active a {
+    background: var(--dv-pine) !important;
+    color: #fff !important;
+    box-shadow: 0 8px 20px rgba(23, 58, 48, .22);
+}
+body.admin-dashboard .sidebar-nav li.active .nav-icon,
+body.user-dashboard .sidebar-nav li.active .nav-icon,
+body.admin-dashboard .sidebar-nav li.active a i,
+body.user-dashboard .sidebar-nav li.active a i { color: #e6cf9f !important; }
+
+body.admin-dashboard .sidebar-footer,
+body.user-dashboard .sidebar-footer {
+    border-top: 1px solid var(--dv-line-soft) !important;
+    background: transparent !important;
+    color: var(--dv-ink) !important;
+}
+body.admin-dashboard .sidebar-footer a,
+body.user-dashboard .sidebar-footer a { color: #9c3a30 !important; }
+
+body.admin-dashboard .welcome-banner,
+body.user-dashboard .welcome-banner {
+    border-radius: 20px !important;
+    background:
+        linear-gradient(90deg, rgba(10, 31, 25, .92), rgba(10, 31, 25, .62) 58%, rgba(10, 31, 25, .22)),
+        url('../../assets/image/about.png') center 42% / cover no-repeat !important;
+}
+body.admin-dashboard .topbar,
+body.user-dashboard .topbar {
+    background: rgba(247, 244, 238, .94) !important;
+    border-bottom: 1px solid var(--dv-line-soft) !important;
+    box-shadow: none !important;
+}
+body.admin-dashboard .stat-card,
+body.user-dashboard .stat-card,
+body.admin-dashboard .dashboard-card,
+body.user-dashboard .dashboard-card {
+    border-radius: 16px !important;
+    background: var(--dv-paper) !important;
+}
+
+body.admin-dashboard .welcome-card,
+body.user-dashboard .welcome-card {
+    border: 0 !important;
+    border-radius: 20px !important;
+    background:
+        linear-gradient(90deg, rgba(10, 31, 25, .93), rgba(10, 31, 25, .64) 58%, rgba(10, 31, 25, .2)),
+        url('../../assets/image/about.png') center 42% / cover no-repeat !important;
+    color: #fff !important;
+    box-shadow: var(--dv-shadow);
+}
+body.admin-dashboard .welcome-card h2,
+body.user-dashboard .welcome-card h2,
+body.admin-dashboard .welcome-text h2,
+body.user-dashboard .welcome-text h2 { color: #fff !important; font-family: var(--dv-serif); }
+body.admin-dashboard .welcome-card p,
+body.user-dashboard .welcome-card p,
+body.admin-dashboard .welcome-text p,
+body.user-dashboard .welcome-text p { color: rgba(255, 255, 255, .8) !important; }
+body.admin-dashboard .welcome-card .welcome-icon,
+body.user-dashboard .welcome-card .welcome-icon {
+    border: 1px solid rgba(255, 255, 255, .3) !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, .13) !important;
+    color: #e6cf9f !important;
+}
+
+body.admin-dashboard .logout-btn,
+body.user-dashboard .logout-btn {
+    border: 1px solid var(--dv-line-soft) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #9c3a30 !important;
+    font-weight: 600;
+}
+body.admin-dashboard .logout-btn:hover,
+body.user-dashboard .logout-btn:hover {
+    background: #f7e3e0 !important;
+    color: #9c3a30 !important;
+}

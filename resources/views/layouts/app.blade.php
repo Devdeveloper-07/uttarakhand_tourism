@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="{{ asset('frontend/css/main.css') }}?v={{ filemtime(public_path('frontend/css/main.css')) }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/premium-ui.css') }}?v={{ filemtime(public_path('frontend/css/premium-ui.css')) }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/premium-sober.css') }}?v={{ filemtime(public_path('frontend/css/premium-sober.css')) }}">
 </head>
 <body class="account-page">
     @include('frontend.partials.header')

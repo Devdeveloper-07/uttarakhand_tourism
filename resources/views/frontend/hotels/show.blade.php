@@ -1,5 +1,7 @@
 @extends('frontend.layouts.app')
 
+@section('body_class', 'page-hotel-detail')
+
 @section('title', $hotel->hotel_name)
 
 @push('styles')
@@ -64,7 +66,6 @@
 
     </section>
 
-    {{-- ===================== STICKY BOOKING BAR ===================== --}}
     <div class="mmt-sticky-bar" id="mmtStickyBar">
         <div class="container" id="mmtStickyContainer">
             <div class="mmt-sticky-inner" id="mmtStickyInner">
@@ -700,6 +701,7 @@
                 </div>
             @endif
         </div>
+       
     </section>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
@@ -707,7 +709,7 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-          
+
             var hotelMap = L.map('hotelMap', {
                 center: [30.3165, 78.0322],
                 zoom: 14,

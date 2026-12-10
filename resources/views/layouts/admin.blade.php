@@ -15,6 +15,8 @@
     @endif
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('admin/css/premium-ui.css') }}?v={{ filemtime(public_path('admin/css/premium-ui.css')) }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/dashboard-sober.css') }}?v={{ filemtime(public_path('admin/css/dashboard-sober.css')) }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/dashboard-v2.css') }}?v={{ filemtime(public_path('admin/css/dashboard-v2.css')) }}">
 </head>
 <body class="admin-dashboard">
 
@@ -31,7 +33,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="{{ asset('admin/js/admin.js') }}"></script>
+<script src="{{ asset('admin/js/admin.js') }}?v={{ filemtime(public_path('admin/js/admin.js')) }}"></script>
 @yield('scripts')
 
 </body>

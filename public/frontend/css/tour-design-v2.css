@@ -1,0 +1,439 @@
+/*
+|--------------------------------------------------------------------------
+| Uttarakhand Travels — Tour design v2 (per-page character)
+|--------------------------------------------------------------------------
+| One brand (ivory / deep pine / muted brass), but every page has its own
+| layout personality so the site does not feel like one repeated template:
+|   Home     editorial hero + destination cards
+|   Hotels   compact, search-first list (white, practical)
+|   Packages sage-tinted card grid, centred hero
+|   Gallery  dark pine, masonry frames
+|   About    light magazine page, arched photo
+|   Contact  light sage hero, split form + info
+|   Details  white reading pages with sticky booking card
+| Loaded after premium-sober.css; page classes come from @section('body_class').
+*/
+
+/* ============================================================ HOME (refine) */
+body.page-home .mmt-home-hero { padding-top: clamp(5rem, 10vw, 8rem) !important; }
+body.page-home .mmt-home-hero h1 { font-size: clamp(3.1rem, 6.8vw, 5.6rem) !important; }
+body.page-home .home-destinations-section { background: var(--ps-ivory) !important; }
+body.page-home .home-destination-card { border-radius: 16px !important; }
+body.page-home .home-destination-card:nth-child(odd) { margin-top: 0; }
+body.page-home .mmt-why { background: var(--ps-sage) !important; }
+body.page-home .mmt-why .feature-box { background: #fbf9f4 !important; }
+
+/* ================================================================ HOTELS
+   Compact hero, white practical page, slim trust strip, horizontal list. */
+body.page-hotels { background: #fffdf9 !important; }
+
+body.page-hotels .hotels-hero {
+    min-height: 0 !important;
+    padding: clamp(3rem, 6vw, 4.2rem) 0 clamp(4.6rem, 7vw, 5.6rem) !important;
+    background:
+        linear-gradient(90deg, rgba(10, 31, 25, .9), rgba(10, 31, 25, .55) 55%, rgba(10, 31, 25, .18)),
+        url('../../assets/image/about.png') center 38% / cover no-repeat !important;
+}
+
+body.page-hotels .hero-title { font-size: clamp(2.4rem, 5vw, 3.7rem) !important; }
+body.page-hotels .hero-divider { display: none !important; }
+
+body.page-hotels .filter-bar { margin-top: -2.9rem !important; }
+body.page-hotels .filter-wrapper { border-radius: 14px !important; }
+
+body.page-hotels .hotels-grid { padding-top: 2.2rem !important; background: #fffdf9 !important; }
+
+/* Trust badges become a slim, borderless strip instead of four boxes. */
+body.page-hotels .trust-badges,
+body.page-packages .trust-badges {
+    margin-bottom: 2rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--ps-line-soft);
+    border-radius: 14px;
+    background: #fbf9f4;
+}
+body.page-hotels .trust-item,
+body.page-packages .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+body.page-hotels .trust-icon,
+body.page-packages .trust-icon { width: 40px; height: 40px; flex: 0 0 40px; margin: 0; font-size: 15px; }
+body.page-hotels .trust-title,
+body.page-packages .trust-title { font-size: .92rem; }
+body.page-hotels .trust-desc,
+body.page-packages .trust-desc { font-size: .8rem; }
+
+body.page-hotels .section-header.text-center { text-align: left !important; margin-inline: 0; }
+body.page-hotels .section-header.text-center .section-desc { margin-inline: 0; }
+body.page-hotels .mmt-hotel-card { border-radius: 14px !important; }
+body.page-hotels .mmt-hotel-card .mmt-img-wrap { min-height: 252px; }
+body.page-hotels .newsletter-section { background: var(--ps-pine) !important; }
+
+/* ============================================================== PACKAGES
+   Centred hero, sage page, vertical card grid (not a list). */
+body.page-packages { background: #eef2ec !important; }
+
+body.page-packages .hero-banner {
+    min-height: 0 !important;
+    padding: clamp(4rem, 8vw, 6rem) 0 clamp(5.5rem, 9vw, 7.5rem) !important;
+    background:
+        linear-gradient(180deg, rgba(10, 31, 25, .72), rgba(10, 31, 25, .55)),
+        url('../../assets/image/about.png') center 30% / cover no-repeat !important;
+    text-align: center !important;
+}
+
+body.page-packages .hero-content { text-align: center !important; }
+body.page-packages .hero-tagline { justify-content: center; color: #e6cf9f !important; }
+body.page-packages .hero-title { margin-inline: auto !important; }
+body.page-packages .hero-subtitle { margin-inline: auto !important; }
+body.page-packages .hero-divider { justify-content: center !important; margin-inline: auto !important; }
+
+body.page-packages .search-section { margin-top: -3.6rem !important; }
+body.page-packages .search-card { border-radius: 16px !important; }
+body.page-packages .packages-section { padding-top: 2.4rem !important; background: #eef2ec !important; }
+body.page-packages .trust-badges { background: #f7f9f4; }
+
+/* Turn the package list into a 3-column card grid. */
+body.page-packages .packages-section .container:has(> .mmt-list-card) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+body.page-packages .packages-section .trust-badges,
+body.page-packages .packages-section .section-header,
+body.page-packages .packages-section .pagination-wrap,
+body.page-packages .packages-section .empty-state { grid-column: 1 / -1; }
+
+body.page-packages .mmt-list-card {
+    display: flex !important;
+    flex-direction: column;
+    margin: 0;
+    border-radius: 16px !important;
+    background: #fffdf9 !important;
+}
+body.page-packages .mmt-list-card .mmt-img-wrap { height: 210px; min-height: 210px; flex: 0 0 210px; }
+body.page-packages .mmt-list-card .mmt-card-body { flex: 1; padding: 1.35rem 1.35rem .6rem !important; }
+body.page-packages .mmt-list-card .mmt-card-body h4 { font-size: 1.28rem !important; }
+body.page-packages .mmt-list-card .mmt-card-price {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 1rem 1.35rem 1.35rem !important;
+    border-top: 1px solid var(--ps-line-soft);
+    border-left: 0;
+    background: transparent !important;
+}
+body.page-packages .mmt-list-card .mmt-price { font-size: 1.45rem !important; }
+body.page-packages .mmt-list-card .mmt-card-price .mmt-book { width: auto; margin: 0 0 0 auto; }
+
+@media (max-width: 991.98px) {
+    body.page-packages .packages-section .container:has(> .mmt-list-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639.98px) {
+    body.page-packages .packages-section .container:has(> .mmt-list-card) { grid-template-columns: 1fr; }
+    body.page-packages .mmt-list-card .mmt-img-wrap { height: 190px; flex-basis: 190px; }
+}
+
+/* =============================================================== GALLERY
+   Dark page, frames first. */
+body.page-gallery { background: var(--ps-pine-3) !important; }
+body.page-gallery main { background: var(--ps-pine-3); }
+
+body.page-gallery .gallery-page-banner {
+    min-height: 0 !important;
+    padding: clamp(3.6rem, 7vw, 5.4rem) 0 1.6rem !important;
+    background: var(--ps-pine-3) !important;
+    text-align: left !important;
+}
+body.page-gallery .banner-content { text-align: left !important; }
+body.page-gallery .banner-label { color: #e6cf9f !important; }
+body.page-gallery .gallery-page-banner h1 {
+    margin: .7rem 0 .7rem !important;
+    color: #fff !important;
+    font-size: clamp(2.6rem, 5.5vw, 4.3rem) !important;
+}
+body.page-gallery .gallery-page-banner p { color: rgba(255, 255, 255, .72) !important; }
+body.page-gallery .gallery-page-banner .divider { display: none !important; }
+
+body.page-gallery .gallery-stats-section {
+    padding: 1.4rem 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    background: transparent !important;
+}
+body.page-gallery .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem 2.6rem;
+}
+body.page-gallery .stat { display: flex; align-items: baseline; gap: .55rem; color: rgba(255,255,255,.7); }
+body.page-gallery .stat i { color: #e6cf9f; font-size: 14px; }
+body.page-gallery .stat-num { color: #fff !important; font-family: var(--ps-serif); font-size: 1.5rem; }
+body.page-gallery .stat-text { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+body.page-gallery .stat-divider { display: none; }
+
+body.page-gallery .gallery-page-section { padding: 2.4rem 0 5rem !important; background: transparent !important; }
+body.page-gallery .filter-tabs { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 2rem; }
+body.page-gallery .filter-tabs .filter-chip {
+    border-color: rgba(255, 255, 255, .25) !important;
+    color: rgba(255, 255, 255, .85) !important;
+}
+body.page-gallery .filter-tabs .filter-chip.active {
+    border-color: #f3e7d3 !important;
+    background: #f3e7d3 !important;
+    color: var(--ps-pine-3) !important;
+}
+
+body.page-gallery .gallery-masonry { columns: 3; column-gap: 18px; }
+body.page-gallery .gallery-item { break-inside: avoid; margin-bottom: 18px; }
+body.page-gallery .gallery-item-card {
+    border: 0 !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, .06) !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+body.page-gallery .gallery-item-card img { display: block; width: 100%; height: auto; }
+body.page-gallery .gallery-item:nth-child(3n) img { aspect-ratio: 4 / 5; object-fit: cover; }
+body.page-gallery .gallery-item:nth-child(4n) img { aspect-ratio: 1 / 1; object-fit: cover; }
+body.page-gallery .gallery-overlay { background: linear-gradient(180deg, transparent 55%, rgba(10, 31, 25, .65)) !important; }
+body.page-gallery .empty-state { border-color: rgba(255,255,255,.16) !important; background: rgba(255,255,255,.05) !important; color: rgba(255,255,255,.75); }
+body.page-gallery .empty-state h4 { color: #fff !important; }
+
+@media (max-width: 991.98px) { body.page-gallery .gallery-masonry { columns: 2; } }
+@media (max-width: 539.98px) { body.page-gallery .gallery-masonry { columns: 1; } }
+
+/* ================================================================= ABOUT
+   Light magazine page — no dark hero, arched photograph. */
+body.page-about { background: #fbf9f4 !important; }
+
+body.page-about .about-hero {
+    min-height: 0 !important;
+    padding: clamp(3.8rem, 7vw, 5.6rem) 0 clamp(2.6rem, 5vw, 3.6rem) !important;
+    background: #fbf9f4 !important;
+    color: var(--ps-ink);
+    text-align: left !important;
+}
+body.page-about .about-hero-content { max-width: 760px; text-align: left !important; }
+body.page-about .about-badge { color: var(--ps-gold) !important; }
+body.page-about .about-title {
+    color: var(--ps-pine-3) !important;
+    font-size: clamp(2.7rem, 5.6vw, 4.4rem) !important;
+    line-height: 1.08 !important;
+}
+body.page-about .about-subtitle { color: var(--ps-muted) !important; font-size: 1.06rem; }
+body.page-about .about-divider { display: none !important; }
+
+body.page-about .about-main-section { padding-top: 1.6rem !important; background: #fbf9f4 !important; }
+body.page-about .about-image-wrapper { position: relative; }
+body.page-about .about-image-main {
+    overflow: hidden;
+    border-radius: 180px 180px 18px 18px !important;
+    box-shadow: var(--ps-shadow) !important;
+}
+body.page-about .about-image-main img { display: block; width: 100%; height: 560px; object-fit: cover; }
+body.page-about .about-image-shine { display: none !important; }
+body.page-about .about-float-card,
+body.page-about .about-float-card-2 {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 17px;
+    border-radius: 14px !important;
+}
+body.page-about .about-float-card { right: 18px; bottom: 26px; }
+body.page-about .about-float-card-2 { left: 18px; top: 110px; }
+body.page-about .float-card-number,
+body.page-about .float-card-number-2 {
+    display: block;
+    color: var(--ps-pine-3);
+    font-family: var(--ps-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.1;
+}
+body.page-about .float-card-label,
+body.page-about .float-card-label-2 { color: var(--ps-muted); font-size: .78rem; }
+
+body.page-about .about-heading { font-size: clamp(2rem, 3.8vw, 2.8rem) !important; }
+body.page-about .about-lead { color: #46534b !important; font-size: 1.05rem; line-height: 1.8; }
+body.page-about .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 22px;
+    margin: 1.6rem 0 2rem;
+}
+body.page-about .about-feature-item { display: flex; align-items: center; gap: 10px; font-weight: 550; }
+body.page-about .btn-about-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .78rem 1.5rem;
+    border-radius: 999px;
+    background: var(--ps-pine) !important;
+    color: #fff !important;
+    font-weight: 600;
+    text-decoration: none;
+}
+body.page-about .btn-about-cta:hover { background: var(--ps-pine-2) !important; color: #fff !important; }
+
+body.page-about .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+body.page-about .counter-card {
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: center;
+}
+body.page-about .why-choose-section { background: #fffdf9 !important; }
+body.page-about .mission-section { background: var(--ps-sage) !important; }
+body.page-about .about-testimonials { background: #fbf9f4 !important; }
+
+@media (max-width: 991.98px) {
+    body.page-about .about-image-main img { height: 420px; }
+    body.page-about .counter-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 575.98px) {
+    body.page-about .about-features { grid-template-columns: 1fr; }
+    body.page-about .about-float-card-2 { top: 70px; }
+}
+
+/* =============================================================== CONTACT
+   Light sage hero, info row, white form card. */
+body.page-contact { background: #f7f4ee !important; }
+
+body.page-contact .contact-hero {
+    min-height: 0 !important;
+    padding: clamp(3.6rem, 7vw, 5.2rem) 0 clamp(4.8rem, 8vw, 6.4rem) !important;
+    background:
+        linear-gradient(90deg, rgba(233, 238, 233, .96), rgba(233, 238, 233, .72)),
+        url('../../assets/image/about.png') center 40% / cover no-repeat !important;
+    color: var(--ps-ink);
+    text-align: left !important;
+}
+body.page-contact .contact-hero-content { max-width: 700px; text-align: left !important; }
+body.page-contact .contact-badge { color: var(--ps-gold) !important; }
+body.page-contact .contact-title {
+    color: var(--ps-pine-3) !important;
+    font-size: clamp(2.6rem, 5.4vw, 4.2rem) !important;
+    line-height: 1.08 !important;
+}
+body.page-contact .contact-subtitle { color: #526159 !important; font-size: 1.04rem; }
+body.page-contact .contact-divider { display: none !important; }
+
+body.page-contact .contact-info-section { margin-top: -3.2rem !important; padding: 0 0 .6rem !important; position: relative; z-index: 3; }
+body.page-contact .info-cards-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+body.page-contact .info-card-premium { border-radius: 16px !important; }
+body.page-contact .info-card-premium h4 { font-size: 1.02rem; }
+body.page-contact .info-card-link { color: var(--ps-pine) !important; font-weight: 600; text-decoration: none; }
+body.page-contact .info-card-link:hover { color: var(--ps-gold) !important; }
+
+body.page-contact .contact-main-section { padding-top: 3rem !important; }
+body.page-contact .contact-form-premium { border-radius: 18px !important; }
+body.page-contact .contact-sidebar { background: var(--ps-pine) !important; color: #e7ede8; }
+body.page-contact .contact-sidebar h3,
+body.page-contact .contact-sidebar h4,
+body.page-contact .contact-sidebar h5 { color: #fff !important; }
+body.page-contact .contact-sidebar p,
+body.page-contact .contact-sidebar li,
+body.page-contact .contact-sidebar span { color: rgba(255, 255, 255, .78) !important; }
+body.page-contact .map-premium-section { padding: 0 0 5rem; }
+
+@media (max-width: 991.98px) { body.page-contact .info-cards-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 539.98px) { body.page-contact .info-cards-row { grid-template-columns: 1fr; } }
+
+/* ========================================================== DETAIL PAGES */
+body.page-hotel-detail,
+body.page-package-detail { background: #fffdf9 !important; }
+
+body.page-hotel-detail .mmt-hero,
+body.page-package-detail .detail-hero { border-bottom: 1px solid var(--ps-line-soft); }
+body.page-hotel-detail .mmt-booking-card,
+body.page-package-detail .booking-card,
+body.page-package-detail .price-card-sticky {
+    position: sticky;
+    top: 96px;
+    border-radius: 16px !important;
+}
+body.page-package-detail .itinerary-timeline { position: relative; }
+body.page-package-detail .timeline-day,
+body.page-package-detail .day-number {
+    background: var(--ps-gold) !important;
+    border-color: var(--ps-gold) !important;
+}
+body.page-package-detail .detail-badges .detail-badge { background: var(--ps-sage) !important; }
+
+/* =============================================================== CHECKOUT */
+body.page-checkout { background: #f4f2ec !important; }
+body.page-checkout main { padding: 2.6rem 0 4.5rem; }
+body.page-checkout .gst-checkout-head { background: var(--ps-pine) !important; }
+body.page-checkout .content-card { border-radius: 16px !important; }
+
+/* Visual QA fixes */
+body.page-packages .mmt-list-card .mmt-card-price { flex-wrap: nowrap; }
+body.page-packages .mmt-list-card .mmt-card-price .mmt-unit:first-child { display: none; }
+body.page-packages .mmt-list-card .mmt-book { white-space: nowrap; }
+
+body.page-gallery .travel-header {
+    background: var(--ps-pine-3) !important;
+    border-bottom-color: rgba(255, 255, 255, .1);
+}
+body.page-gallery .travel-brand-name strong { color: #fff !important; }
+body.page-gallery .travel-nav-links .nav-link,
+body.page-gallery .travel-login { color: rgba(255, 255, 255, .82) !important; }
+body.page-gallery .travel-nav-links .nav-link:hover,
+body.page-gallery .travel-nav-links .nav-link.active { color: #fff !important; }
+body.page-gallery .travel-cta {
+    border-color: #f3e7d3 !important;
+    background: #f3e7d3 !important;
+    color: var(--ps-pine-3) !important;
+}
+body.page-gallery .travel-menu-toggle { border-color: rgba(255,255,255,.3) !important; }
+body.page-gallery .travel-menu-toggle .navbar-toggler-icon { filter: invert(1); }
+
+body.page-about .about-counter-section .counter-grid {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+body.page-about .counter-number { display: block; }
+body.page-about .counter-label { display: block; margin-top: 4px; }
+body.page-about .counter-icon { margin-inline: auto; }
+
+body.page-contact .info-card-premium::before,
+body.page-contact .info-card-premium::after { display: none !important; content: none !important; }
+body.page-contact .contact-form-premium .premium-form {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+body.page-contact .form-tag {
+    background: var(--ps-sage) !important;
+    color: var(--ps-pine) !important;
+    border: 0 !important;
+}
+body.page-about .counter-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+body.page-about .counter-info { text-align: center; }

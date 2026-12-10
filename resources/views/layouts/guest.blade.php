@@ -14,6 +14,7 @@
         <link rel="stylesheet" href="{{ asset('frontend/css/auth.css') }}?v={{ filemtime(public_path('frontend/css/auth.css')) }}">
         @stack('styles')
         <link rel="stylesheet" href="{{ asset('frontend/css/premium-ui.css') }}?v={{ filemtime(public_path('frontend/css/premium-ui.css')) }}">
+        <link rel="stylesheet" href="{{ asset('frontend/css/premium-sober.css') }}?v={{ filemtime(public_path('frontend/css/premium-sober.css')) }}">
     </head>
     <body class="auth-page">
         <div class="auth-shell">

@@ -1,5 +1,7 @@
 @extends('frontend.layouts.app')
 
+@section('body_class', 'page-packages')
+
 @section('title','Tour Packages')
 
 @section('content')
@@ -11,8 +13,8 @@
         <span class="hero-tagline">
             <i class="fa-solid fa-compass"></i> Discover Uttarakhand
         </span>
-        <h1 class="hero-title">Tour Packages</h1>
-        <p class="hero-subtitle">Explore Amazing Uttarakhand Tour Packages — From Sacred Pilgrimages to Himalayan Adventures</p>
+        <h1 class="hero-title">Journeys, planned<br><em>end to end</em></h1>
+        <p class="hero-subtitle">Sacred journeys and slow Himalayan holidays, planned end to end.</p>
         <div class="hero-divider">
             <span></span>
             <i class="fa-solid fa-mountain-sun"></i>
@@ -93,8 +95,8 @@
                         <div class="trust-icon">
                             <i class="fa-solid fa-tag"></i>
                         </div>
-                        <div class="trust-title">Best Price</div>
-                        <div class="trust-desc">Guaranteed deals</div>
+                        <div class="trust-title">Clear pricing</div>
+                        <div class="trust-desc">No hidden steps</div>
                     </div>
                 </div>
                 <div class="col-6 col-md-3">
@@ -111,8 +113,8 @@
                         <div class="trust-icon">
                             <i class="fa-solid fa-gem"></i>
                         </div>
-                        <div class="trust-title">Premium Quality</div>
-                        <div class="trust-desc">Top experiences</div>
+                        <div class="trust-title">Thoughtful planning</div>
+                        <div class="trust-desc">Routes that breathe</div>
                     </div>
                 </div>
             </div>
@@ -121,10 +123,10 @@
         <!-- Section Header -->
         <div class="section-header text-center">
             <span class="section-tag">
-                <i class="fa-solid fa-fire"></i> Curated Experiences
+                Curated journeys
             </span>
-            <h2 class="section-title">Our Premium Packages</h2>
-            <p class="section-desc">Handpicked destinations for an unforgettable journey through the Himalayas</p>
+            <h2 class="section-title">Journeys to consider</h2>
+            <p class="section-desc">Compare destinations, duration and per-person prices at a glance.</p>
         </div>
 
         @forelse($packages as $package)
@@ -153,7 +155,7 @@
                     <span class="mmt-unit">Starting from</span>
                     <div class="mmt-price">₹{{ number_format($package->booking_price) }}</div>
                     <span class="mmt-unit">per person</span>
-                    <a href="{{ route('package.details',$package->id) }}" class="mmt-book">BOOK NOW</a>
+                    <a href="{{ route('package.details',$package->id) }}" class="mmt-book">View trip</a>
                 </div>
             </article>
         @empty

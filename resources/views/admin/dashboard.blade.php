@@ -7,7 +7,7 @@
         <div class="page-header">
             <div>
                 <h2 class="page-title">Dashboard</h2>
-                <p class="page-subtitle">Welcome back! Here's what's happening today.</p>
+                <p class="page-subtitle">Hotels, bookings and payments at a glance.</p>
             </div>
         </div>
 
@@ -89,8 +89,8 @@
                             <i class="fa-solid fa-mountain-sun welcome-logo" aria-hidden="true"></i>
                         </div>
                         <div class="welcome-text">
-                            <h3>Welcome back, {{ auth()->user()->name }}! 👋</h3>
-                            <p>Uttarakhand Travels admin panel — Manage your hotels, bookings, and content efficiently.</p>
+                            <h3>Welcome back, {{ auth()->user()->name }}</h3>
+                            <p>Manage hotels, rooms, packages, bookings and site content from here.</p>
                         </div>
                     </div>
                     <div class="welcome-actions">

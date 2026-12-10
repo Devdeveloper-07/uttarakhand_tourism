@@ -1,5 +1,7 @@
 @extends('frontend.layouts.app')
 
+@section('body_class', 'page-contact')
+
 @section('title', 'Contact Us')
 
 @section('content')
@@ -15,8 +17,8 @@
                 <i class="fa-solid fa-headset"></i>
                 Get In Touch
             </span>
-            <h1 class="contact-title">Contact Us</h1>
-            <p class="contact-subtitle">We'd love to hear from you. Reach out for any queries or assistance.</p>
+            <h1 class="contact-title">Talk to us before<br>you travel</h1>
+            <p class="contact-subtitle">Questions about a route, a hotel, or the weather up there? Call or write — a real person replies.</p>
             <div class="contact-divider">
                 <span></span>
                 <i class="fa-solid fa-paper-plane"></i>
