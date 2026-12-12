@@ -146,6 +146,10 @@ public function hotels(Request $request)
         ->paginate(9)->withQueryString();
     $hotelAvailability = [];
 
+    if (empty($dates['check_in']) || empty($dates['check_out'])) {
+        $dates = ['check_in' => Carbon::today(), 'check_out' => Carbon::tomorrow()];
+    }
+
     if (! empty($dates['check_in']) && ! empty($dates['check_out'])) {
         $rooms = $hotels->getCollection()->flatMap(fn ($hotel) => $hotel->rooms);
         $roomAvailability = app(RoomAvailability::class)->forRooms(
@@ -181,10 +185,35 @@ public function hotels(Request $request)
 public function hotelDetails(Request $request, $id)
 {
     $hotel = Hotel::where('status', 1)->findOrFail($id);
-    $hotel->load(['rooms' => fn ($query) => $query
-        ->where('status', true)
-        ->with('roomType')]);
+    $hotel->load([
+        'amenities',
+        'rooms' => fn ($query) => $query
+            ->where('status', true)
+            ->with('roomType')
+            ->orderBy('price_per_night'),
+    ]);
     $hasRoomInventory = $hotel->rooms()->exists();
+
+    // Room summary straight from the backend inventory: how many room
+    // types, how many rooms in total, cheapest rate and sleeping capacity.
+    $roomSummary = [
+        'types' => $hotel->rooms->count(),
+        'total_rooms' => (int) $hotel->rooms->sum('total_rooms'),
+        'min_price' => $hotel->rooms->min('price_per_night'),
+        'max_capacity' => (int) $hotel->rooms->max('capacity'),
+        'total_capacity' => (int) $hotel->rooms->sum(
+            fn ($room) => (int) $room->capacity * (int) $room->total_rooms
+        ),
+    ];
+    // Aaj kitne room khaali / liye hue hain, page khulte hi dikhe.
+    $todayAvailability = app(RoomAvailability::class)->forRooms(
+        $hotel->rooms, Carbon::today(), Carbon::tomorrow()
+    );
+    $roomSummary['available_today'] = collect($todayAvailability)->sum('available');
+    $roomSummary['booked_today'] = max(0, $roomSummary['total_rooms'] - $roomSummary['available_today']);
+
+    // Cheapest real room rate wins over the manually entered starting price.
+    $displayPrice = $roomSummary['min_price'] ?? $hotel->starting_price;
 
     // Pehle same city ke hotels dhoondho
     $relatedHotels = Hotel::where('id', '!=', $hotel->id)
@@ -206,7 +235,7 @@ public function hotelDetails(Request $request, $id)
             ->get();
     }
 
-    return view('frontend.hotels.show', compact('hotel', 'relatedHotels', 'hasRoomInventory'));
+    return view('frontend.hotels.show', compact('hotel', 'relatedHotels', 'hasRoomInventory', 'roomSummary', 'displayPrice', 'todayAvailability'));
 }
 
 public function hotelAvailability(Request $request, Hotel $hotel)

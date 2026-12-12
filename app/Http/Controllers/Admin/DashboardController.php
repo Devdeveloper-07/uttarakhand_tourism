@@ -9,6 +9,8 @@ use App\Models\Package;
 use App\Models\Payment;
 use App\Models\Room;
 use App\Models\User;
+use App\Services\RoomAvailability;
+use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
@@ -22,6 +24,13 @@ class DashboardController extends Controller
         $totalUsers = User::where('role','user')->count();
         $totalPayments = Payment::count();
         $totalRevenue = Payment::where('payment_status', 'paid')->sum('amount');
+        $pendingApprovals = Booking::where('booking_status', 'pending_approval')->count();
+        $activeRooms = Room::where('status', true)->get();
+        $todayAvailability = app(RoomAvailability::class)->forRooms(
+            $activeRooms, Carbon::today(), Carbon::tomorrow()
+        );
+        $roomsTotalInventory = (int) $activeRooms->sum('total_rooms');
+        $roomsAvailableToday = collect($todayAvailability)->sum('available');
         $recentBookings = Booking::with(['user', 'item'])->latest()->take(5)->get();
         $bookingStatusStats = Booking::query()
             ->selectRaw('booking_status as status, COUNT(*) as total')
@@ -41,7 +50,10 @@ class DashboardController extends Controller
             'totalRevenue',
             'recentBookings',
             'bookingStatusStats',
-            'maxBookingStatusCount'
+            'maxBookingStatusCount',
+            'pendingApprovals',
+            'roomsTotalInventory',
+            'roomsAvailableToday'
 
         ));
 

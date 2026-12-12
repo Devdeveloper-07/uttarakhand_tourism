@@ -23,7 +23,16 @@
                         <a href="<?php echo e(route('register')); ?>" class="btn travel-cta">Create account</a>
                     <?php endif; ?>
                     <?php if(auth()->guard()->check()): ?>
-                        <a href="<?php echo e(auth()->user()->role === 'admin' ? route('admin.dashboard') : route('user.dashboard')); ?>" class="btn travel-cta"><i class="bi bi-person-circle me-1"></i> My trips</a>
+                        <?php if(auth()->user()->role === 'admin'): ?>
+                            <a href="<?php echo e(route('admin.dashboard')); ?>" class="btn travel-cta"><i class="fa-solid fa-gauge me-1"></i> Admin panel</a>
+                        <?php else: ?>
+                            <a href="<?php echo e(route('my.trips')); ?>" class="travel-login">Namaste, <?php echo e(\Illuminate\Support\Str::before(auth()->user()->name, ' ')); ?></a>
+                            <a href="<?php echo e(route('my.trips')); ?>" class="btn travel-cta"><i class="fa-solid fa-suitcase-rolling me-1"></i> My trips</a>
+                        <?php endif; ?>
+                        <form method="POST" action="<?php echo e(route('logout')); ?>" class="d-inline">
+                            <?php echo csrf_field(); ?>
+                            <button type="submit" class="travel-login border-0 bg-transparent">Log out</button>
+                        </form>
                     <?php endif; ?>
                 </div>
             </div>

@@ -61,6 +61,20 @@
                 </div>
             </div>
             <div class="col-6 col-md-4 col-xl-3">
+                <a href="{{ route('admin.bookings.index', ['status' => 'pending_approval']) }}" class="text-decoration-none">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning-soft"><i class="fa-solid fa-hourglass-half text-warning"></i></div>
+                        <div class="stat-info"><h3 class="stat-number">{{ $pendingApprovals }}</h3><p class="stat-label">Approval Pending</p></div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
+                <div class="stat-card">
+                    <div class="stat-icon bg-success-soft"><i class="fa-solid fa-door-open text-success"></i></div>
+                    <div class="stat-info"><h3 class="stat-number">{{ $roomsAvailableToday }} / {{ $roomsTotalInventory }}</h3><p class="stat-label">Rooms Available Today</p></div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-xl-3">
                 <div class="stat-card">
                     <div class="stat-icon bg-primary-soft"><i class="fa-solid fa-users text-primary"></i></div>
                     <div class="stat-info"><h3 class="stat-number">{{ $totalUsers }}</h3><p class="stat-label">Total Users</p></div>

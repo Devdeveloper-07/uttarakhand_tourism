@@ -55,6 +55,7 @@
                         <th>Guest</th>
                         <th>Stay / trip</th>
                         <th>Dates</th>
+                        <th>Rooms</th>
                         <th>Total</th>
                         <th>Booking status</th>
                         <th>Payment</th>
@@ -102,12 +103,25 @@
                                     {{ $booking->travel_date?->format('d M Y') ?? '—' }}
                                 @endif
                             </td>
+                            <td>
+                                @php $roomsBooked = (int) $booking->rooms->sum('quantity'); @endphp
+                                @if ($roomsBooked > 0)
+                                    <strong>{{ $roomsBooked }} {{ $roomsBooked === 1 ? 'room' : 'rooms' }}</strong>
+                                @elseif ($booking->rooms_count)
+                                    <strong>{{ $booking->rooms_count }} {{ $booking->rooms_count === 1 ? 'room' : 'rooms' }}</strong>
+                                @else
+                                    <span class="text-muted">—</span>
+                                @endif
+                                @if ($booking->guests)
+                                    <div class="small text-muted">{{ $booking->guests }} guests</div>
+                                @endif
+                            </td>
                             <td class="text-nowrap">
                                 {{ $booking->currency ?: 'INR' }}
                                 {{ number_format((float) ($booking->grand_total ?? $booking->total_amount ?? 0), 2) }}
                                 <div class="small text-muted">Base {{ number_format((float) ($booking->taxable_amount ?? $booking->total_amount ?? 0), 2) }} · GST {{ number_format((float) ($booking->gst_amount ?? 0), 2) }}</div>
                             </td>
-                            <td><span class="badge rounded-pill {{ $bookingStatusClass }}">{{ str()->headline($booking->booking_status ?: 'Unknown') }}</span></td>
+                            <td><span class="badge rounded-pill {{ $bookingStatusClass }}">{{ ['pending_approval' => 'Approval pending', 'approved' => 'Approved - payment pending', 'confirmed' => 'Confirmed', 'rejected' => 'Rejected', 'cancelled' => 'Cancelled', 'pending' => 'Pending'][$booking->booking_status] ?? str()->headline($booking->booking_status ?: 'Unknown') }}</span></td>
                             <td><span class="badge rounded-pill {{ $paymentStatusClass }}">{{ str()->headline($booking->payment_status ?: 'Unknown') }}</span></td>
                             <td class="text-end">
                                 <a href="{{ route('admin.bookings.show', $booking) }}" class="btn btn-sm btn-outline-primary" aria-label="View booking">

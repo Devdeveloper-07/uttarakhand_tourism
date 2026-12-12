@@ -198,6 +198,44 @@
                     </div>
                 </div>
             </form>
+        {{-- Is hotel ke rooms: konsa liya hua, konsa khaali (aaj) --}}
+        <div class="card mt-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong><i class="fa-solid fa-bed"></i> Rooms in this hotel — aaj ki sthiti</strong>
+                <a href="{{ route('admin.rooms.create') }}" class="btn btn-sm btn-outline-primary">+ Add room</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Room</th><th>Type</th><th>Numbers</th><th>Total</th>
+                            <th>Liye hue (aaj)</th><th>Khaali (aaj)</th><th>Price/night</th>
+                            <th>Status</th><th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($hotel->rooms as $room)
+                            @php $roomToday = $todayAvailability[$room->id] ?? null; @endphp
+                            <tr>
+                                <td><strong>{{ $room->room_name }}</strong>
+                                    <div class="small text-muted">Sleeps {{ $room->capacity }}</div></td>
+                                <td>{{ $room->roomType?->name ?? '—' }}</td>
+                                <td>{{ $room->room_number ?: '—' }}</td>
+                                <td>{{ $room->total_rooms }}</td>
+                                <td>{{ $roomToday ? $room->total_rooms - $roomToday['available'] : 0 }}</td>
+                                <td><strong>{{ $roomToday['available'] ?? $room->total_rooms }}</strong></td>
+                                <td>₹{{ number_format((float) $room->price_per_night, 0) }}</td>
+                                <td>{{ $room->status ? 'Available' : 'Unavailable' }}</td>
+                                <td><a href="{{ route('admin.rooms.edit', $room) }}" class="btn btn-sm btn-outline-secondary">Edit</a></td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="9" class="text-muted">Is hotel me abhi rooms add nahi hue. Add room se room type, total rooms aur price add karein.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
         </div>
     </div>
 

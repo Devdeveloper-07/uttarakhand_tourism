@@ -8,14 +8,23 @@ use App\Models\Hotel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
+use App\Services\RoomAvailability;
+use Carbon\Carbon;
 
 class HotelController extends Controller
 {
     public function index()
     {
-        $hotels = Hotel::latest()->paginate(10);
+        $hotels = Hotel::with(['rooms' => fn ($q) => $q->where('status', true)->with('roomType')])
+            ->latest()->paginate(10);
 
-        return view('admin.hotels.index', compact('hotels'));
+        // Har hotel me aaj konsa room liya hua, konsa khaali
+        $rooms = $hotels->getCollection()->flatMap(fn ($hotel) => $hotel->rooms);
+        $todayAvailability = app(RoomAvailability::class)->forRooms(
+            $rooms, Carbon::today(), Carbon::tomorrow()
+        );
+
+        return view('admin.hotels.index', compact('hotels', 'todayAvailability'));
     }
 
     public function create()
@@ -63,7 +72,12 @@ class HotelController extends Controller
 
     public function edit(Hotel $hotel)
     {
-        return view('admin.hotels.edit', compact('hotel'));
+        $hotel->load(['rooms' => fn ($q) => $q->with('roomType')->orderBy('price_per_night')]);
+        $todayAvailability = app(RoomAvailability::class)->forRooms(
+            $hotel->rooms->where('status', true), Carbon::today(), Carbon::tomorrow()
+        );
+
+        return view('admin.hotels.edit', compact('hotel', 'todayAvailability'));
     }
 
     public function update(Request $request, Hotel $hotel)

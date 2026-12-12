@@ -72,7 +72,7 @@
                 <div class="mmt-sticky-info" id="mmtStickyInfo">
                     <div class="mmt-sticky-price" id="mmtStickyPrice">
                         <span class="mmt-sticky-curr"
-                            id="mmtStickyCurr">₹{{ number_format($hotel->starting_price ?? 0) }}</span>
+                            id="mmtStickyCurr">₹{{ number_format($displayPrice ?? $hotel->starting_price ?? 0) }}</span>
                         <span class="mmt-sticky-unit" id="mmtStickyUnit">/ night</span>
                     </div>
                     <div class="mmt-sticky-rating" id="mmtStickyRating">
@@ -83,7 +83,7 @@
                     </div>
                 </div>
                 <div class="mmt-sticky-actions" id="mmtStickyActions">
-                    <a href="#bookingSection" class="mmt-sticky-btn mmt-sticky-primary" id="mmtStickyBook">Book Now</a>
+                    <a href="#bookingSection" class="mmt-sticky-btn mmt-sticky-primary" id="mmtStickyBook">Request booking</a>
                     <a href="tel:+919876543210" class="mmt-sticky-btn mmt-sticky-secondary" id="mmtStickyCall">
                         <i class="fa-solid fa-phone"></i> Call
                     </a>
@@ -111,6 +111,11 @@
                                         , {{ $hotel->city }}
                                     @endif
                                 </span></div>
+                            @if ($roomSummary['total_rooms'] > 0)
+                                <div class="mmt-highlight-item"><i
+                                        class="fa-solid fa-bed"></i><span>{{ $roomSummary['total_rooms'] }} rooms ·
+                                        {{ $roomSummary['types'] }} room {{ $roomSummary['types'] === 1 ? 'type' : 'types' }}</span></div>
+                            @endif
                             @if ($hotel->amenities->isNotEmpty())
                                 <div class="mmt-highlight-item"><i
                                         class="fa-solid fa-list-check"></i><span>{{ $hotel->amenities->count() }} listed
@@ -128,11 +133,11 @@
                             </div>
                         </div>
                         <div class="mmt-info-card" id="mmtInfoCard2">
-                            <div class="mmt-info-icon" id="mmtInfoIcon2"><i class="fa-solid fa-hotel"></i></div>
+                            <div class="mmt-info-icon" id="mmtInfoIcon2"><i class="fa-solid fa-bed"></i></div>
                             <div class="mmt-info-text" id="mmtInfoText2">
-                                <span class="mmt-info-label" id="mmtInfoLabel2">Property Type</span>
+                                <span class="mmt-info-label" id="mmtInfoLabel2">Room Types</span>
                                 <span class="mmt-info-value"
-                                    id="mmtInfoValue2">{{ $hotel->star_rating ? $hotel->star_rating . ' star stay' : 'Hotel' }}</span>
+                                    id="mmtInfoValue2">{{ $roomSummary['types'] }} {{ $roomSummary['types'] === 1 ? 'type' : 'types' }} · {{ $roomSummary['total_rooms'] }} rooms</span>
                             </div>
                         </div>
                         <div class="mmt-info-card" id="mmtInfoCard3">
@@ -144,10 +149,10 @@
                             </div>
                         </div>
                         <div class="mmt-info-card" id="mmtInfoCard4">
-                            <div class="mmt-info-icon" id="mmtInfoIcon4"><i class="fa-solid fa-mug-hot"></i></div>
+                            <div class="mmt-info-icon" id="mmtInfoIcon4"><i class="fa-solid fa-user-group"></i></div>
                             <div class="mmt-info-text" id="mmtInfoText4">
-                                <span class="mmt-info-label" id="mmtInfoLabel4">Location</span>
-                                <span class="mmt-info-value" id="mmtInfoValue4">{{ $hotel->location }}</span>
+                                <span class="mmt-info-label" id="mmtInfoLabel4">Sleeps</span>
+                                <span class="mmt-info-value" id="mmtInfoValue4">Up to {{ $roomSummary['max_capacity'] }} guests / room</span>
                             </div>
                         </div>
                     </div>
@@ -185,6 +190,89 @@
                             <button class="mmt-show-all-btn" id="mmtShowAllAmenities" onclick="toggleAmenities()">
                                 Show All Amenities <i class="fa-solid fa-chevron-down"></i>
                             </button>
+                        </div>
+                    </div>
+
+
+                    <div class="mmt-card hotel-rooms-card" id="roomsSection">
+                        <div class="mmt-card-header">
+                            <i class="fa-solid fa-bed"></i>
+                            <h2>Rooms &amp; rates</h2>
+                        </div>
+                        <div class="mmt-card-body">
+                            @if ($hotel->rooms->isNotEmpty())
+                                <p class="hotel-rooms-summary">
+                                    {{ $roomSummary['types'] }} room {{ $roomSummary['types'] === 1 ? 'type' : 'types' }} ·
+                                    {{ $roomSummary['total_rooms'] }} rooms in total ·
+                                    rates from ₹{{ number_format((float) $roomSummary['min_price']) }} / night.
+                                    Pick your dates in the booking box to see live availability.
+                                </p>
+                                <div class="hotel-room-list">
+                                    @foreach ($hotel->rooms as $room)
+                                        <article class="hotel-room-card" data-room-card="{{ $room->id }}">
+                                            <div class="hotel-room-media">
+                                                @if ($room->image_path)
+                                                    <img src="{{ asset('storage/' . $room->image_path) }}"
+                                                        alt="{{ $room->room_name }}" loading="lazy">
+                                                @elseif ($hotel->thumbnail)
+                                                    <img src="{{ asset('uploads/hotels/' . $hotel->thumbnail) }}"
+                                                        alt="{{ $room->room_name }}" loading="lazy">
+                                                @else
+                                                    <div class="listing-image-placeholder"><i class="fa-solid fa-bed"></i></div>
+                                                @endif
+                                                <span class="hotel-room-type">{{ $room->roomType?->name ?? 'Room' }}</span>
+                                            </div>
+                                            <div class="hotel-room-body">
+                                                <h3>{{ $room->room_name }}</h3>
+                                                <div class="hotel-room-facts">
+                                                    <span><i class="fa-solid fa-user-group"></i> Sleeps {{ $room->capacity }}</span>
+                                                    <span><i class="fa-solid fa-door-open"></i> {{ (int) $room->total_rooms }} {{ (int) $room->total_rooms === 1 ? 'room' : 'rooms' }} of this type</span>
+                                                    @if ($room->room_number)
+                                                        <span><i class="fa-solid fa-hashtag"></i> {{ $room->room_number }}</span>
+                                                    @endif
+                                                </div>
+                                                @if ($room->description)
+                                                    <p class="hotel-room-desc">{{ $room->description }}</p>
+                                                @endif
+                                                @if ($room->amenities)
+                                                    <div class="hotel-room-amenities">
+                                                        @foreach ($room->amenities as $roomAmenity)
+                                                            <span>{{ $roomAmenity }}</span>
+                                                        @endforeach
+                                                    </div>
+                                                @endif
+                                                <div class="hotel-room-foot">
+                                                    <div class="hotel-room-price">
+                                                        <strong>₹{{ number_format((float) $room->price_per_night) }}</strong>
+                                                        <small>/ night · GST extra</small>
+                                                    </div>
+                                                    <span class="hotel-room-availability" data-room-card-availability>
+                                                        @php $todayRoom = $todayAvailability[$room->id] ?? null; @endphp
+                                                        @if ($todayRoom)
+                                                            Aaj {{ $todayRoom['available'] }}/{{ $todayRoom['total'] }} available
+                                                            @if ($todayRoom['available'] < $todayRoom['total'])
+                                                                · {{ $todayRoom['total'] - $todayRoom['available'] }} liye hue
+                                                            @endif
+                                                        @endif
+                                                        Select dates for availability
+                                                    </span>
+                                                    <button type="button" class="hotel-room-select"
+                                                        data-select-room="{{ $room->id }}">Select room</button>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    @endforeach
+                                </div>
+                            @else
+                                <div class="hotel-rooms-empty">
+                                    <i class="fa-solid fa-bed"></i>
+                                    <p><strong>Room types jald update honge.</strong><br>
+                                        Tab tak aap dates aur rooms select karke booking request bhej
+                                        sakte hain. Admin approve karega, phir payment ka option
+                                        My Trips me aa jayega.</p>
+                                    <a href="#bookingSection" class="hotel-room-select">Request booking</a>
+                                </div>
+                            @endif
                         </div>
                     </div>
 
@@ -345,14 +433,14 @@
                                 <div class="mmt-price-wrap" id="mmtPriceWrap">
                                     <span class="mmt-price-currency" id="mmtPriceCurrency">₹</span>
                                     <span class="mmt-price-value"
-                                        id="mmtPriceValue">{{ number_format($hotel->starting_price ?? 0) }}</span>
+                                        id="mmtPriceValue">{{ number_format($displayPrice ?? $hotel->starting_price ?? 0) }}</span>
                                 </div>
                                 <span class="mmt-price-unit" id="mmtPriceUnit">per room / night · GST by tariff
                                     slab</span>
                             </div>
                             <div class="mmt-price-guarantee" id="mmtPriceGuarantee">
                                 <i class="fa-solid fa-tag" id="mmtPriceGuaranteeIcon"></i>
-                                <span id="mmtPriceGuaranteeText">Best Price Guarantee</span>
+                                <span id="mmtPriceGuaranteeText">{{ $roomSummary['types'] }} room {{ $roomSummary['types'] === 1 ? 'type' : 'types' }}</span>
                             </div>
                         </div>
 
@@ -416,12 +504,12 @@
 
                                 @if ($hotel->rooms->isNotEmpty())
                                     <div class="mmt-form-group">
-                                        <label><i class="fa-solid fa-bed"></i> Select rooms (up to 20)</label>
+                                        <label><i class="fa-solid fa-bed"></i> Select rooms · {{ $roomSummary['total_rooms'] }} rooms, {{ $roomSummary['types'] }} types</label>
                                         <div class="d-grid gap-2">
                                             @foreach ($hotel->rooms as $room)
                                                 <label
                                                     class="d-flex align-items-center justify-content-between gap-3 border rounded-3 bg-white p-3"
-                                                    data-room-option="{{ $room->id }}">
+                                                    data-room-option="{{ $room->id }}" data-room-price="{{ (float) $room->price_per_night }}" data-room-capacity="{{ (int) $room->capacity }}">
                                                     <span>
                                                         @if ($room->image_path)
                                                             <img src="{{ asset('storage/' . $room->image_path) }}"
@@ -442,16 +530,24 @@
                                                         @endif
                                                         <small class="d-block fw-semibold text-primary"
                                                             data-room-availability>
-                                                            Select dates to see availability
+                                                            @php $todayRoom = $todayAvailability[$room->id] ?? null; @endphp
+                                                            @if ($todayRoom)
+                                                                Aaj {{ $todayRoom['available'] }}/{{ $todayRoom['total'] }} rooms available
+                                                                — dates select karke apni dates ki availability dekhein
+                                                            @else
+                                                                Select dates to see availability
+                                                            @endif
                                                         </small>
                                                         <small class="d-block text-muted" data-room-daily></small>
                                                     </span>
-                                                    <input class="form-control" style="width: 84px" type="number"
-                                                        name="room_allocations[{{ $room->id }}]" min="0"
-                                                        max="20"
-                                                        value="{{ old("room_allocations.{$room->id}", data_get($pendingHotelBooking, "room_allocations.{$room->id}", 0)) }}"
-                                                        data-room-quantity="{{ $room->id }}" disabled
+                                                    <select class="form-select" style="width: 118px"
+                                                        name="room_allocations[{{ $room->id }}]"
+                                                        data-room-quantity="{{ $room->id }}"
+                                                        data-room-selected="{{ old("room_allocations.{$room->id}", data_get($pendingHotelBooking, "room_allocations.{$room->id}", 0)) }}"
+                                                        disabled
                                                         aria-label="Quantity of {{ $room->room_name }}">
+                                                        <option value="0">0 room</option>
+                                                    </select>
                                                 </label>
                                             @endforeach
                                         </div>
@@ -461,7 +557,7 @@
                                 @else
                                     <div class="mmt-form-group" id="mmtFormGroupRooms">
                                         <label for="mmtRoomSelect" id="mmtLabelRooms">
-                                            <i class="fa-solid fa-bed" id="mmtIconRooms"></i> Rooms
+                                            <i class="fa-solid fa-bed" id="mmtIconRooms"></i> Rooms chahiye
                                         </label>
                                         <div class="mmt-input-box" id="mmtInputBoxRooms">
                                             <select id="mmtRoomSelect" name="rooms" required>
@@ -475,6 +571,10 @@
                                             <i class="fa-solid fa-chevron-down mmt-select-arrow"
                                                 id="mmtRoomSelectArrow"></i>
                                         </div>
+                                        <small class="text-muted d-block mt-2">
+                                            Dates aur rooms select karke request bhejein. Admin approve
+                                            karega, phir My Trips me GST ke saath payment ka option aayega.
+                                        </small>
                                     </div>
                                 @endif
 
@@ -505,6 +605,14 @@
                                     </div>
                                 </div>
 
+
+                                @if ($hotel->rooms->isNotEmpty())
+                                    <div class="hotel-price-summary" id="hotelPriceSummary" hidden>
+                                        <div><span id="hotelSummaryNights">—</span><strong id="hotelSummarySubtotal">₹0</strong></div>
+                                        <div><span id="hotelSummaryCapacity">Select rooms to see capacity</span><span>GST extra</span></div>
+                                        <p id="hotelSummaryWarning" class="hotel-summary-warning" hidden></p>
+                                    </div>
+                                @endif
                                 <div class="mmt-trust-features" id="mmtTrustFeatures">
                                     <div class="mmt-trust-item" id="mmtTrust1">
                                         <div class="mmt-trust-icon" id="mmtTrustIcon1"><i class="fa-solid fa-check"></i>
@@ -514,12 +622,12 @@
                                     <div class="mmt-trust-item" id="mmtTrust2">
                                         <div class="mmt-trust-icon" id="mmtTrustIcon2"><i class="fa-solid fa-check"></i>
                                         </div>
-                                        <span id="mmtTrustText2">Secure online payment</span>
+                                        <span id="mmtTrustText2">Payment admin approval ke baad hi</span>
                                     </div>
                                     <div class="mmt-trust-item" id="mmtTrust3">
                                         <div class="mmt-trust-icon" id="mmtTrustIcon3"><i class="fa-solid fa-check"></i>
                                         </div>
-                                        <span id="mmtTrustText3">Confirmation after successful payment</span>
+                                        <span id="mmtTrustText3">Approval ke baad My Trips me pay karein</span>
                                     </div>
                                     <div class="mmt-trust-item" id="mmtTrust4">
                                         <div class="mmt-trust-icon" id="mmtTrustIcon4"><i class="fa-solid fa-check"></i>
@@ -529,14 +637,14 @@
                                 </div>
 
                                 <button type="submit" class="mmt-btn-book" id="mmtBtnBook">
-                                    <span id="mmtBtnBookText">Book Now</span>
+                                    <span id="mmtBtnBookText">Request booking</span>
                                     <i class="fa-solid fa-arrow-right" id="mmtBtnBookIcon"></i>
                                 </button>
                             </form>
 
                             <div class="mmt-booking-note" id="mmtBookingNote">
                                 <i class="fa-solid fa-shield-halved" id="mmtBookingNoteIcon"></i>
-                                <span id="mmtBookingNoteText">Secure SSL encrypted payment</span>
+                                <span id="mmtBookingNoteText">Abhi payment nahi hoga — pehle admin room allotment approve karega</span>
                             </div>
                         </div>
 
@@ -882,6 +990,11 @@
                         document.querySelectorAll('[data-room-availability]').forEach((node) => {
                             node.textContent = 'Select valid dates to see availability';
                         });
+                        document.querySelectorAll('[data-room-card-availability]').forEach((node) => {
+                            node.textContent = 'Select dates for availability';
+                            node.classList.remove('is-available', 'is-low', 'is-soldout');
+                        });
+                        updateSummary();
                         document.querySelectorAll('[data-room-daily]').forEach((node) => {
                             node.textContent = '';
                         });
@@ -918,7 +1031,16 @@
                             if (!input || !status || !daily) return;
 
                             const available = Number(room.available);
-                            input.max = Math.min(20, available);
+                            // Dropdown me sirf utne hi rooms dikhenge jitne available hain
+                            const wanted = Number(input.value || input.dataset.roomSelected || 0);
+                            input.innerHTML = '';
+                            for (let qty = 0; qty <= available; qty++) {
+                                const opt = document.createElement('option');
+                                opt.value = qty;
+                                opt.textContent = qty === 0 ? '0 room' : qty + (qty === 1 ? ' room' : ' rooms');
+                                input.appendChild(opt);
+                            }
+                            input.value = Math.min(wanted, available);
                             input.disabled = available < 1;
                             status.textContent = available < 1 ?
                                 'Sold out for these dates' :
@@ -928,8 +1050,17 @@
                             daily.textContent = room.daily.map((night) =>
                                 `${night.date}: ${night.available} available`
                             ).join(' · ');
+                            const cardBadge = document.querySelector(
+                                `[data-room-card="${room.id}"] [data-room-card-availability]`);
+                            if (cardBadge) {
+                                cardBadge.textContent = status.textContent;
+                                cardBadge.classList.toggle('is-soldout', available < 1);
+                                cardBadge.classList.toggle('is-low', available >= 1 && available <= 2);
+                                cardBadge.classList.toggle('is-available', available > 2);
+                            }
                         });
                         availabilityState = 'ready';
+                        updateSummary();
                     } catch (error) {
                         if (error.name === 'AbortError') return;
                         availabilityState = 'error';
@@ -941,6 +1072,65 @@
                         });
                     }
                 }
+
+                const summaryBox = document.getElementById('hotelPriceSummary');
+                const guestSelect = document.getElementById('mmtGuestSelect');
+
+                function nightsBetween() {
+                    if (!checkIn.value || !checkOut.value) return 0;
+                    const diff = (new Date(checkOut.value) - new Date(checkIn.value)) / 86400000;
+                    return diff > 0 ? diff : 0;
+                }
+
+                function updateSummary() {
+                    if (!summaryBox) return;
+                    const nights = nightsBetween();
+                    let rooms = 0, capacity = 0, perNight = 0;
+                    quantityInputs.forEach((input) => {
+                        const qty = Number(input.value) || 0;
+                        const option = form.querySelector(`[data-room-option="${input.dataset.roomQuantity}"]`);
+                        rooms += qty;
+                        capacity += qty * Number(option?.dataset.roomCapacity || 0);
+                        perNight += qty * Number(option?.dataset.roomPrice || 0);
+                    });
+                    summaryBox.hidden = !(nights > 0 && rooms > 0);
+                    if (summaryBox.hidden) return;
+                    document.getElementById('hotelSummaryNights').textContent =
+                        `${rooms} room${rooms === 1 ? '' : 's'} × ${nights} night${nights === 1 ? '' : 's'}`;
+                    document.getElementById('hotelSummarySubtotal').textContent =
+                        '₹' + (perNight * nights).toLocaleString('en-IN');
+                    document.getElementById('hotelSummaryCapacity').textContent =
+                        `Sleeps up to ${capacity} guest${capacity === 1 ? '' : 's'}`;
+                    const guests = Number(guestSelect?.value || 0);
+                    const warning = document.getElementById('hotelSummaryWarning');
+                    const overCapacity = guests > 0 && guests > capacity;
+                    warning.hidden = !overCapacity;
+                    if (overCapacity) {
+                        warning.textContent =
+                            `Selected rooms sleep ${capacity}, but you chose ${guests} guests. Add another room.`;
+                    }
+                }
+
+                quantityInputs.forEach((input) => input.addEventListener('input', updateSummary));
+                guestSelect?.addEventListener('change', updateSummary);
+
+                document.querySelectorAll('[data-select-room]').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        const roomId = button.dataset.selectRoom;
+                        document.getElementById('bookingSection')
+                            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        const option = form.querySelector(`[data-room-option="${roomId}"]`);
+                        option?.classList.add('room-option-highlight');
+                        setTimeout(() => option?.classList.remove('room-option-highlight'), 1800);
+                        const input = form.querySelector(`[data-room-quantity="${roomId}"]`);
+                        if (!checkIn.value || !checkOut.value) {
+                            checkIn.focus();
+                        } else if (input && !input.disabled && Number(input.value) === 0) {
+                            input.value = 1;
+                            updateSummary();
+                        }
+                    });
+                });
 
                 checkIn.addEventListener('change', () => {
                     updateCheckoutMinimum();
@@ -957,6 +1147,16 @@
                     if (selected.length === 0) {
                         event.preventDefault();
                         alert('Select at least one available room for your dates.');
+                        return;
+                    }
+                    const capacity = selected.reduce((sum, input) => {
+                        const option = form.querySelector(`[data-room-option="${input.dataset.roomQuantity}"]`);
+                        return sum + Number(input.value) * Number(option?.dataset.roomCapacity || 0);
+                    }, 0);
+                    const guests = Number(document.getElementById('mmtGuestSelect')?.value || 0);
+                    if (guests > capacity) {
+                        event.preventDefault();
+                        alert(`Selected rooms sleep ${capacity} guests. Please add another room for ${guests} guests.`);
                     }
                 });
 

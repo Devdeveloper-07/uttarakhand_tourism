@@ -437,3 +437,408 @@ body.page-about .counter-card {
     gap: 8px;
 }
 body.page-about .counter-info { text-align: center; }
+
+/* ===================================================== HOTEL DETAIL v2
+   Rooms & rates from backend inventory, live availability, price summary. */
+body.page-hotel-detail .hotel-rooms-summary {
+    margin-bottom: 1.2rem;
+    color: #526159;
+    line-height: 1.7;
+}
+body.page-hotel-detail .hotel-room-list { display: grid; gap: 18px; }
+body.page-hotel-detail .hotel-room-card {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    overflow: hidden;
+    border: 1px solid var(--ps-line-soft);
+    border-radius: 16px;
+    background: #fffdf9;
+    transition: box-shadow .25s ease, transform .25s ease;
+}
+body.page-hotel-detail .hotel-room-card:hover {
+    box-shadow: var(--ps-shadow);
+    transform: translateY(-2px);
+}
+body.page-hotel-detail .hotel-room-media { position: relative; min-height: 210px; }
+body.page-hotel-detail .hotel-room-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+body.page-hotel-detail .hotel-room-type {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: .32rem .7rem;
+    border-radius: 999px;
+    background: rgba(15, 43, 35, .88);
+    color: #f3e7d3;
+    font-size: .74rem;
+    font-weight: 650;
+    letter-spacing: .04em;
+}
+body.page-hotel-detail .hotel-room-body { padding: 1.25rem 1.35rem; }
+body.page-hotel-detail .hotel-room-body h3 {
+    margin-bottom: .45rem;
+    color: var(--ps-pine-3);
+    font-size: 1.32rem;
+}
+body.page-hotel-detail .hotel-room-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem 1.1rem;
+    color: #526159;
+    font-size: .9rem;
+    font-weight: 550;
+}
+body.page-hotel-detail .hotel-room-facts i { color: var(--ps-gold); margin-right: .3rem; }
+body.page-hotel-detail .hotel-room-desc { margin: .7rem 0 0; color: #5d6a61; line-height: 1.7; }
+body.page-hotel-detail .hotel-room-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin-top: .8rem;
+}
+body.page-hotel-detail .hotel-room-amenities span {
+    padding: .28rem .65rem;
+    border-radius: 999px;
+    background: var(--ps-sage);
+    color: var(--ps-pine);
+    font-size: .78rem;
+    font-weight: 600;
+}
+body.page-hotel-detail .hotel-room-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .7rem 1rem;
+    margin-top: 1.05rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ps-line-soft);
+}
+body.page-hotel-detail .hotel-room-price strong {
+    color: var(--ps-pine-3);
+    font-family: var(--ps-serif);
+    font-size: 1.45rem;
+}
+body.page-hotel-detail .hotel-room-price small { color: var(--ps-muted); }
+body.page-hotel-detail .hotel-room-availability {
+    padding: .3rem .7rem;
+    border-radius: 999px;
+    background: #f3f1ea;
+    color: #6f7a73;
+    font-size: .8rem;
+    font-weight: 650;
+}
+body.page-hotel-detail .hotel-room-availability.is-available { background: #e2efe4; color: #27613a; }
+body.page-hotel-detail .hotel-room-availability.is-low { background: #f6ecd7; color: #8a6420; }
+body.page-hotel-detail .hotel-room-availability.is-soldout { background: #f7e3e0; color: #9c3a30; }
+body.page-hotel-detail .hotel-room-select {
+    margin-left: auto;
+    padding: .62rem 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ps-pine);
+    color: #fff;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+}
+body.page-hotel-detail .hotel-room-select:hover { background: var(--ps-pine-2); color: #fff; }
+body.page-hotel-detail .hotel-rooms-empty {
+    padding: 2rem 1.5rem;
+    border: 1px dashed var(--ps-line);
+    border-radius: 16px;
+    background: #fbf9f4;
+    text-align: center;
+    color: #526159;
+}
+body.page-hotel-detail .hotel-rooms-empty i { color: var(--ps-gold); font-size: 1.6rem; }
+body.page-hotel-detail .hotel-rooms-empty .hotel-room-select { display: inline-block; margin: .6rem 0 0; }
+
+/* Booking card polish */
+body.page-hotel-detail .mmt-price-guarantee {
+    flex: 0 0 auto;
+    padding: .42rem .8rem;
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .1);
+    color: #f3e7d3;
+    font-size: .8rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+body.page-hotel-detail [data-room-option] { border-radius: 14px !important; }
+body.page-hotel-detail [data-room-option].room-option-highlight {
+    border-color: var(--ps-gold) !important;
+    box-shadow: 0 0 0 3px rgba(169, 130, 79, .25);
+}
+body.page-hotel-detail [data-room-availability] { color: var(--ps-pine) !important; }
+body.page-hotel-detail .hotel-price-summary {
+    margin-bottom: 1rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--ps-line-soft);
+    border-radius: 14px;
+    background: var(--ps-sage);
+}
+body.page-hotel-detail .hotel-price-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #46534b;
+    font-size: .92rem;
+}
+body.page-hotel-detail .hotel-price-summary strong {
+    color: var(--ps-pine-3);
+    font-family: var(--ps-serif);
+    font-size: 1.25rem;
+}
+body.page-hotel-detail .hotel-summary-warning {
+    margin: .65rem 0 0;
+    color: #9c3a30;
+    font-size: .86rem;
+    font-weight: 600;
+}
+body.page-hotel-detail .mmt-btn-book[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* Location address: readable, not a giant headline */
+body.page-hotel-detail .mmt-location-address,
+body.page-hotel-detail .mmt-location-info h3,
+body.page-hotel-detail .mmt-location-info h4 {
+    font-family: var(--ps-sans, inherit);
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.55;
+}
+
+@media (max-width: 767.98px) {
+    body.page-hotel-detail .hotel-room-card { grid-template-columns: 1fr; }
+    body.page-hotel-detail .hotel-room-media { min-height: 190px; }
+    body.page-hotel-detail .hotel-room-select { margin-left: 0; width: 100%; text-align: center; }
+}
+
+/* ============================================================ MY TRIPS
+   The user's own page, inside the website design (not a dashboard). */
+body.page-my-trips { background: #f7f4ee !important; }
+.my-trips-hero {
+    padding: clamp(3.4rem, 7vw, 5rem) 0 2.2rem;
+    background:
+        linear-gradient(90deg, rgba(233, 238, 233, .97), rgba(233, 238, 233, .75)),
+        url('../../assets/image/about.png') center 40% / cover no-repeat;
+}
+.my-trips-eyebrow {
+    color: var(--ps-gold);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+.my-trips-hero h1 {
+    margin: .6rem 0 .7rem;
+    color: var(--ps-pine-3);
+    font-size: clamp(2.6rem, 5.4vw, 4rem);
+}
+.my-trips-hero p { max-width: 640px; color: #526159; line-height: 1.75; }
+.my-trips-section { padding: 2.4rem 0 5rem; }
+.my-trips-alert { border-radius: 14px; }
+.my-trip-card {
+    margin-bottom: 20px;
+    padding: 1.6rem 1.7rem;
+    border: 1px solid var(--ps-line-soft);
+    border-radius: 18px;
+    background: #fffdf9;
+    box-shadow: 0 8px 28px rgba(23, 58, 48, .06);
+}
+.my-trip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.my-trip-head h2 { margin: 0; color: var(--ps-pine-3); font-size: 1.55rem; }
+.my-trip-ref { color: var(--ps-muted); font-size: .88rem; }
+.my-trip-status {
+    padding: .38rem .85rem;
+    border-radius: 999px;
+    background: #f6ecd7;
+    color: #8a6420;
+    font-size: .82rem;
+    font-weight: 700;
+}
+.my-trip-status.status-approved { background: var(--ps-sage); color: var(--ps-pine); }
+.my-trip-status.status-confirmed { background: #e2efe4; color: #27613a; }
+.my-trip-status.status-rejected,
+.my-trip-status.status-cancelled { background: #f7e3e0; color: #9c3a30; }
+.my-trip-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem 1.4rem;
+    margin-top: 1rem;
+    color: #46534b;
+    font-weight: 550;
+}
+.my-trip-facts i { color: var(--ps-gold); margin-right: .35rem; }
+.my-trip-rooms {
+    display: grid;
+    gap: 10px;
+    margin-top: 1.1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: #fbf9f4;
+    border: 1px solid var(--ps-line-soft);
+}
+.my-trip-room { display: flex; flex-wrap: wrap; gap: .3rem 1rem; justify-content: space-between; }
+.my-trip-room strong { color: var(--ps-pine-3); }
+.my-trip-room span { color: #5d6a61; }
+.my-trip-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 2rem;
+    margin: 1.3rem 0 0;
+    padding: 0;
+    list-style: none;
+    color: #9aa39c;
+    font-weight: 600;
+}
+.my-trip-steps li { display: flex; align-items: center; gap: .5rem; }
+.my-trip-steps li span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid var(--ps-line);
+    background: #fff;
+    font-size: .8rem;
+}
+.my-trip-steps li.done { color: var(--ps-pine); }
+.my-trip-steps li.done span { background: var(--ps-pine); border-color: var(--ps-pine); color: #f3e7d3; }
+.my-trip-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.3rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--ps-line-soft);
+}
+.my-trip-note { flex: 1 1 380px; margin: 0; color: #526159; line-height: 1.7; }
+.my-trip-note.is-approved { color: #27613a; }
+.my-trip-note.is-rejected { color: #9c3a30; }
+.my-trip-pay {
+    display: inline-block;
+    padding: .8rem 1.7rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ps-pine);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.my-trip-pay:hover { background: var(--ps-pine-2); color: #fff; }
+.my-trip-invoice {
+    display: inline-block;
+    padding: .78rem 1.4rem;
+    border: 1px solid var(--ps-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ps-pine);
+    font-weight: 650;
+    text-decoration: none;
+}
+.my-trips-empty {
+    padding: 3.5rem 1.5rem;
+    border: 1px dashed var(--ps-line);
+    border-radius: 18px;
+    background: #fffdf9;
+    text-align: center;
+    color: #526159;
+}
+.my-trips-empty i { color: var(--ps-gold); font-size: 2rem; }
+.my-trips-empty h2 { color: var(--ps-pine-3); margin: 1rem 0 .6rem; }
+.my-trips-empty div { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.4rem; }
+
+/* ============================================ Screenshot QA fixes (v5) */
+/* Package itinerary: no dark bar over the day title */
+body.page-package-detail .timeline-item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+body.page-package-detail .timeline-marker { flex: 0 0 auto; padding-top: 14px; }
+body.page-package-detail .day-number {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--ps-pine) !important;
+    color: #f3e7d3 !important;
+    font-weight: 700;
+}
+body.page-package-detail .timeline-content {
+    flex: 1;
+    overflow: hidden;
+    border: 1px solid var(--ps-line-soft);
+    border-radius: 14px;
+    background: #fffdf9;
+}
+body.page-package-detail .timeline-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 0;
+    background: transparent !important;
+    color: var(--ps-pine-3);
+    text-align: left;
+    cursor: pointer;
+}
+body.page-package-detail .timeline-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .8rem;
+}
+body.page-package-detail .timeline-title {
+    margin: 0;
+    color: var(--ps-pine-3);
+    font-size: 1.08rem;
+}
+body.page-package-detail .timeline-day {
+    padding: .22rem .65rem;
+    border-radius: 999px;
+    background: var(--ps-sage);
+    color: var(--ps-pine);
+    font-size: .76rem;
+    font-weight: 700;
+}
+body.page-package-detail .timeline-body { padding: 0 1.2rem 1.1rem; color: #526159; line-height: 1.75; }
+body.page-package-detail .detail-hero img,
+body.page-package-detail .package-hero-img { object-fit: cover; }
+
+/* Contact sidebar: inner white cards need dark text */
+body.page-contact .contact-sidebar .sidebar-card,
+body.page-contact .contact-sidebar .faq-card,
+body.page-contact .contact-sidebar .social-card,
+body.page-contact .contact-sidebar > div {
+    background: #fffdf9;
+    border-radius: 16px;
+}
+body.page-contact .contact-sidebar h3,
+body.page-contact .contact-sidebar h4,
+body.page-contact .contact-sidebar h5 { color: var(--ps-pine-3) !important; }
+body.page-contact .contact-sidebar p,
+body.page-contact .contact-sidebar li,
+body.page-contact .contact-sidebar span,
+body.page-contact .contact-sidebar a { color: #46534b !important; }
+body.page-contact .contact-sidebar i { color: var(--ps-gold); }

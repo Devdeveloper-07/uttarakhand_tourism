@@ -220,7 +220,7 @@
                                 <div class="home-image-placeholder"><i class="fa-solid fa-mountain-sun"></i></div>
                             <?php endif; ?>
                             <?php if($package->duration): ?>
-                                <span class="mmt-badge"><?php echo e($package->duration); ?></span>
+                                <span class="mmt-badge"><?php echo e($package->duration); ?> Days</span>
                             <?php endif; ?>
                             <?php if($package->price > 0 && $package->booking_price < $package->price): ?>
                                 <span class="mmt-off"><?php echo e((int) round((1 - ($package->booking_price / $package->price)) * 100)); ?>% OFF</span>

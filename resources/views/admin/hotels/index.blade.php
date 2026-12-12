@@ -102,6 +102,7 @@
                         <th width="100">Image</th>
                         <th>Hotel Details</th>
                         <th>Location</th>
+                        <th>Rooms (aaj)</th>
                         <th width="120">Price/Night</th>
                         <th width="100">Status</th>
                         <th width="140">Actions</th>
@@ -133,6 +134,30 @@
 
                         <td>
                             <span class="location-text">{{ Str::limit($hotel->location, 40) }}</span>
+                        </td>
+
+                        <td>
+                            @php
+                                $hotelRooms = $hotel->rooms;
+                                $totalRooms = (int) $hotelRooms->sum('total_rooms');
+                                $availableToday = collect($todayAvailability ?? [])
+                                    ->only($hotelRooms->pluck('id'))->sum('available');
+                            @endphp
+                            @if ($totalRooms > 0)
+                                <strong>{{ $availableToday }}/{{ $totalRooms }} available</strong>
+                                <div class="small text-muted">
+                                    {{ $hotelRooms->count() }} types · {{ $totalRooms - $availableToday }} liye hue
+                                </div>
+                                @foreach ($hotelRooms as $room)
+                                    @php $roomToday = $todayAvailability[$room->id] ?? null; @endphp
+                                    <div class="small">
+                                        {{ $room->room_name }}:
+                                        <strong>{{ $roomToday['available'] ?? $room->total_rooms }}/{{ $room->total_rooms }}</strong> khaali
+                                    </div>
+                                @endforeach
+                            @else
+                                <span class="text-muted">Rooms add nahi hue</span>
+                            @endif
                         </td>
 
                         <td>

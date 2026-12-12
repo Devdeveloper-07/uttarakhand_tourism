@@ -221,7 +221,7 @@
                                 <div class="home-image-placeholder"><i class="fa-solid fa-mountain-sun"></i></div>
                             @endif
                             @if ($package->duration)
-                                <span class="mmt-badge">{{ $package->duration }}</span>
+                                <span class="mmt-badge">{{ $package->duration }} Days</span>
                             @endif
                             @if ($package->price > 0 && $package->booking_price < $package->price)
                                 <span class="mmt-off">{{ (int) round((1 - ($package->booking_price / $package->price)) * 100) }}% OFF</span>

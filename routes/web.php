@@ -48,6 +48,12 @@ Route::get('/payments/{payment}/invoice', [BookingPaymentController::class, 'inv
     ->middleware('signed')
     ->name('payments.invoice');
 
+Route::middleware('auth')->group(function () {
+    // The user's own page, inside the website design (not a dashboard).
+    Route::get('/my-trips', [BookingPaymentController::class, 'myTrips'])->name('my.trips');
+    Route::post('/my-trips/{booking}/pay', [BookingPaymentController::class, 'pay'])->name('my.trips.pay');
+});
+
 Route::get('/gallery',[HomeController::class,'gallery'])->name('gallery');
 
 Route::get('/contact',[HomeController::class,'contact'])->name('contact');
@@ -61,7 +67,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             return redirect()->route('admin.dashboard');
         }
 
-        return redirect()->route('user.dashboard');
+        // Normal users stay on the website; only admin sees a dashboard.
+        return redirect()->route('my.trips');
 
     })->name('dashboard');
 
@@ -84,6 +91,8 @@ Route::middleware(['auth', 'admin'])
         Route::get('/bookings', [BookingController::class, 'index'])->name('bookings.index');
         Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
         Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->name('bookings.cancel');
+        Route::post('/bookings/{booking}/approve', [BookingController::class, 'approve'])->name('bookings.approve');
+        Route::post('/bookings/{booking}/reject', [BookingController::class, 'reject'])->name('bookings.reject');
         Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
         Route::get('/payments/{payment}', [PaymentController::class, 'show'])->name('payments.show');
         Route::get('/payments/{payment}/invoice', [BookingPaymentController::class, 'invoice'])->name('payments.invoice');
@@ -117,16 +126,15 @@ Route::middleware(['auth'])
     ->name('user.')
     ->group(function () {
 
-      Route::get('/dashboard',[DashboardController::class,'dashboard'])->name('dashboard');
-
-        Route::get('/bookings',[DashboardController::class,'bookings'])->name('bookings');
-        Route::get('/bookings/{id}',[DashboardController::class,'bookingShow'])->name('bookings.show');
-
-        Route::get('/hotels',[DashboardController::class,'hotels'])->name('hotels');
-        Route::get('/hotels/{id}',[DashboardController::class,'hotelShow'])->name('hotels.show');
-
-        Route::get('/packages',[DashboardController::class,'packages'])->name('packages');
-        Route::get('/packages/{id}',[DashboardController::class,'packageShow'])->name('packages.show');
+      // Normal users do not get a dashboard; their page is My Trips
+        // inside the website. Old links keep working via redirects.
+        Route::get('/dashboard', fn () => redirect()->route('my.trips'))->name('dashboard');
+        Route::get('/bookings', fn () => redirect()->route('my.trips'))->name('bookings');
+        Route::get('/bookings/{id}', fn () => redirect()->route('my.trips'))->name('bookings.show');
+        Route::get('/hotels', fn () => redirect()->route('hotels'))->name('hotels');
+        Route::get('/hotels/{id}', fn ($id) => redirect()->route('hotel.details', $id))->name('hotels.show');
+        Route::get('/packages', fn () => redirect()->route('packages'))->name('packages');
+        Route::get('/packages/{id}', fn ($id) => redirect()->route('package.details', $id))->name('packages.show');
 
         Route::get('/profile',[DashboardController::class,'profile'])->name('profile');
         Route::post('/profile',[DashboardController::class,'updateProfile'])->name('profile.update');

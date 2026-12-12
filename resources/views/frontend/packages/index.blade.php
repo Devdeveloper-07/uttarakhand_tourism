@@ -138,7 +138,7 @@
                         <div class="listing-image-placeholder" aria-label="No package image available"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></div>
                     @endif
                     @if ($package->duration)
-                        <span class="mmt-badge">{{ $package->duration }}</span>
+                        <span class="mmt-badge">{{ $package->duration }} Days</span>
                     @endif
                 </div>
                 <div class="mmt-card-body">
@@ -146,7 +146,7 @@
                     <div class="mmt-meta">
                         <i class="fa-solid fa-location-dot"></i> {{ $package->destination }}
                         @if($package->duration)
-                            &nbsp; · &nbsp; <i class="fa-regular fa-clock"></i> {{ $package->duration }}
+                            &nbsp; · &nbsp; <i class="fa-regular fa-clock"></i> {{ max($package->duration - 1, 0) }} Nights / {{ $package->duration }} Days
                         @endif
                     </div>
                     <p>{!! \Illuminate\Support\Str::limit(strip_tags($package->description), 140) !!}</p>

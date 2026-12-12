@@ -140,7 +140,7 @@
                         </span>
                         <span class="meta-divider"></span>
                         <span class="meta-item">
-                            <i class="fa-regular fa-clock"></i> {{ $package->duration }}
+                            <i class="fa-regular fa-clock"></i> {{ max($package->duration - 1, 0) }} Nights / {{ $package->duration }} Days
                         </span>
                         <span class="meta-divider"></span>
                         @if($package->group_size)
@@ -186,10 +186,10 @@
                             @endif
                         </div>
                         <button class="btn-book-now" onclick="scrollToBooking()">
-                            <i class="fa-solid fa-calendar-check"></i> Book Now
+                            <i class="fa-solid fa-calendar-check"></i> Request booking
                         </button>
                         <div class="price-guarantee">
-                            <i class="fa-solid fa-check-circle"></i> Best Price Guarantee
+                            <i class="fa-solid fa-check-circle"></i> Clear pricing, GST ke saath
                         </div>
                     </div>
                 </div>
@@ -495,11 +495,11 @@
                                 </div>
 
                                 <button type="submit" class="btn-book-submit">
-                                    <i class="fa-solid fa-paper-plane"></i> Confirm Booking
+                                    <i class="fa-solid fa-paper-plane"></i> Request booking
                                 </button>
 
                                 <div class="booking-trust">
-                                    <span><i class="fa-solid fa-lock"></i> Secure Payment</span>
+                                    <span><i class="fa-solid fa-lock"></i> Payment admin approval ke baad hi</span>
                                     <span><i class="fa-solid fa-rotate-left"></i> Free Cancellation</span>
                                 </div>
                             </form>
@@ -508,7 +508,7 @@
                         <div class="sidebar-card">
                             <h4><i class="fa-solid fa-thumbs-up"></i> Why Book With Us?</h4>
                             <ul class="why-us-list">
-                                <li><i class="fa-solid fa-check"></i> Best Price Guarantee</li>
+                                <li><i class="fa-solid fa-check"></i> Approval ke baad hi payment</li>
                                 <li><i class="fa-solid fa-check"></i> 24/7 Customer Support</li>
                                 <li><i class="fa-solid fa-check"></i> Verified Local Guides</li>
                                 <li><i class="fa-solid fa-check"></i> Free Cancellation</li>
@@ -555,7 +555,7 @@
                             @else
                             <div class="listing-image-placeholder" aria-label="No package image available"><i class="fa-solid fa-mountain-sun" aria-hidden="true"></i></div>
                             @endif
-                            <span class="related-duration"><i class="fa-regular fa-clock"></i> {{ $related->duration }}</span>
+                            <span class="related-duration"><i class="fa-regular fa-clock"></i> {{ $related->duration }} Days</span>
                         </div>
                         <div class="related-body">
                             <span class="related-location"><i class="fa-solid fa-location-dot"></i> {{ $related->destination }}</span>
@@ -585,7 +585,7 @@
             <span class="mobile-per">/person</span>
         </div>
         <button class="btn-mobile-book" onclick="scrollToBooking()">
-            <i class="fa-solid fa-calendar-check"></i> Book Now
+            <i class="fa-solid fa-calendar-check"></i> Request booking
         </button>
     </div>
 

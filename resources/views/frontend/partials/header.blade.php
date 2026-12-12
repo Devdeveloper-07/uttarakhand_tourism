@@ -23,7 +23,16 @@
                         <a href="{{ route('register') }}" class="btn travel-cta">Create account</a>
                     @endguest
                     @auth
-                        <a href="{{ auth()->user()->role === 'admin' ? route('admin.dashboard') : route('user.dashboard') }}" class="btn travel-cta"><i class="bi bi-person-circle me-1"></i> My trips</a>
+                        @if (auth()->user()->role === 'admin')
+                            <a href="{{ route('admin.dashboard') }}" class="btn travel-cta"><i class="fa-solid fa-gauge me-1"></i> Admin panel</a>
+                        @else
+                            <a href="{{ route('my.trips') }}" class="travel-login">Namaste, {{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</a>
+                            <a href="{{ route('my.trips') }}" class="btn travel-cta"><i class="fa-solid fa-suitcase-rolling me-1"></i> My trips</a>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                            @csrf
+                            <button type="submit" class="travel-login border-0 bg-transparent">Log out</button>
+                        </form>
                     @endauth
                 </div>
             </div>

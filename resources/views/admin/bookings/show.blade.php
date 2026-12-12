@@ -30,7 +30,23 @@
             <a href="{{ route('admin.bookings.index') }}" class="btn btn-outline-secondary">
                 <i class="fa-solid fa-arrow-left me-1"></i> Back to bookings
             </a>
-            @if (in_array($booking->booking_status, ['pending', 'confirmed'], true))
+            @if ($booking->booking_status === 'pending_approval')
+                <form method="POST" action="{{ route('admin.bookings.approve', $booking) }}"
+                    onsubmit="return confirm('Approve karein? Guest ko payment ka option mil jayega aur room 24 ghante reserved rahega.')">
+                    @csrf
+                    <button class="btn btn-success" type="submit">
+                        <i class="fa-solid fa-circle-check me-1"></i> Approve - room allot karein
+                    </button>
+                </form>
+                <form method="POST" action="{{ route('admin.bookings.reject', $booking) }}"
+                    onsubmit="return confirm('Reject karein? Room inventory release ho jayegi.')">
+                    @csrf
+                    <button class="btn btn-outline-danger" type="submit">
+                        <i class="fa-solid fa-circle-xmark me-1"></i> Reject request
+                    </button>
+                </form>
+            @endif
+            @if (in_array($booking->booking_status, ['pending', 'pending_approval', 'approved', 'confirmed'], true))
                 <form method="POST" action="{{ route('admin.bookings.cancel', $booking) }}"
                     onsubmit="return confirm('Cancel this booking and release its room inventory?')">
                     @csrf
@@ -45,6 +61,9 @@
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
+    @if ($errors->any())
+        <div class="alert alert-danger">@foreach ($errors->all() as $error)<div>{{ $error }}</div>@endforeach</div>
+    @endif
     <div class="content-card mb-4">
         <div class="card-body-custom">
             <div class="d-flex flex-wrap align-items-start justify-content-between gap-3">
@@ -54,7 +73,7 @@
                     <span class="text-muted">{{ str()->headline(class_basename($booking->item_type ?? 'booking')) }}</span>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                    <span class="badge rounded-pill {{ $bookingStatusClass }}">{{ str()->headline($booking->booking_status ?: 'Unknown') }}</span>
+                    <span class="badge rounded-pill {{ $bookingStatusClass }}">{{ ['pending_approval' => 'Approval pending', 'approved' => 'Approved - payment pending', 'confirmed' => 'Confirmed', 'rejected' => 'Rejected', 'cancelled' => 'Cancelled', 'pending' => 'Pending'][$booking->booking_status] ?? str()->headline($booking->booking_status ?: 'Unknown') }}</span>
                     <span class="badge rounded-pill {{ $paymentStatusClass }}">Payment: {{ str()->headline($booking->payment_status ?: 'Unknown') }}</span>
                 </div>
             </div>

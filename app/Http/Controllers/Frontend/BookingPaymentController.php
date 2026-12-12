@@ -10,6 +10,7 @@ use App\Models\Hotel;
 use App\Models\Package;
 use App\Models\Payment;
 use App\Models\Room;
+use App\Services\BookingMailer;
 use App\Services\GstCalculator;
 use App\Services\RoomAvailability;
 use Illuminate\Http\Client\ConnectionException;
@@ -63,10 +64,6 @@ class BookingPaymentController extends Controller
         }
 
         $this->forgetPendingBooking($request, 'hotel', $hotel->id);
-
-        if ($redirect = $this->gatewayConfigurationError()) {
-            return $redirect;
-        }
 
         $checkoutToken = $validated['checkout_token'] ?? (string) Str::uuid();
         if ($existing = $this->existingCheckout($checkoutToken, 'hotel', $hotel->id)) {
@@ -143,13 +140,9 @@ class BookingPaymentController extends Controller
                 ]);
             }
         } else {
-            $hasInventory = $hotel->rooms()->exists();
-            if ($hasInventory) {
-                return back()->withInput()->withErrors([
-                    'room_allocations' => 'No rooms are currently available at this hotel.',
-                ]);
-            }
-
+            // Hotel has no room types added yet: guest still sends a
+            // request with dates + room count at the hotel tariff.
+            // Admin approves the allotment, then guest pays (GST included).
             $roomCount = (int) ($validated['rooms'] ?? 1);
             $unitPricePaise = (int) round((float) $hotel->starting_price * 100);
             $lines[] = $gstCalculator->hotelLine(
@@ -219,10 +212,6 @@ class BookingPaymentController extends Controller
             return back()
                 ->withInput()
                 ->withErrors(['travelers' => 'This package is limited to '.$package->max_person.' travelers.']);
-        }
-
-        if ($redirect = $this->gatewayConfigurationError()) {
-            return $redirect;
         }
 
         $checkoutToken = $validated['checkout_token'] ?? (string) Str::uuid();
@@ -728,7 +717,7 @@ class BookingPaymentController extends Controller
                     'user_id' => $request->user()?->id,
                     'booking_no' => $bookingNumber,
                     'checkout_token' => $checkoutToken,
-                    'hold_expires_at' => $inventoryAllocations !== [] ? now()->addMinutes(15) : null,
+                    'hold_expires_at' => $inventoryAllocations !== [] ? now()->addHours(48) : null,
                     'item_type' => $itemType,
                     'item_id' => $itemId,
                     'check_in' => $dates['check_in'],
@@ -748,7 +737,9 @@ class BookingPaymentController extends Controller
                     'grand_total' => $amount,
                     'currency' => 'INR',
                     'payment_status' => 'pending',
-                    'booking_status' => 'pending',
+                    // Guest does not pay yet: admin approves the room
+                    // allotment first, then guest pays from My Trips.
+                    'booking_status' => 'pending_approval',
                 ]);
 
                 foreach ($bookingRooms as $room) {
@@ -768,21 +759,7 @@ class BookingPaymentController extends Controller
                     ]);
                 }
 
-                $payment = Payment::create([
-                    'booking_id' => $booking->id,
-                    'user_id' => $request->user()?->id,
-                    'user_email' => $contact['email'],
-                    'gateway_name' => 'razorpay',
-                    'currency' => 'INR',
-                    'base_amount' => $baseAmount,
-                    'gst_percentage' => $pricing['gst_percentage'],
-                    'gst_amount' => $gstAmount,
-                    'gst_category' => $pricing['gst_category'],
-                    'amount' => $amount,
-                    'payment_status' => 'created',
-                ]);
-
-                return [$booking, $payment];
+                return [$booking, null];
             });
         } catch (UniqueConstraintViolationException $exception) {
             $existing = Booking::query()->where('checkout_token', $checkoutToken)->first();
@@ -793,56 +770,141 @@ class BookingPaymentController extends Controller
             throw $exception;
         }
 
-        try {
-            $response = $this->sendRazorpayRequest(
-                'POST',
-                '/orders',
-                $booking,
-                $payment,
-                [
-                    'amount' => $amountPaise,
-                    'currency' => 'INR',
-                    'receipt' => $bookingNumber,
-                    'notes' => [
-                        'booking_id' => (string) $booking->id,
-                        'booking_type' => $itemType,
-                    ],
-                ]
-            );
-        } catch (ConnectionException $exception) {
-            $this->markOrderCreationFailed($booking, $payment);
+        app(BookingMailer::class)->requestReceived($booking);
 
-            return back()->withInput()->withErrors([
-                'payment' => 'Could not connect to the payment service. Please try again.',
-            ])->with('new_checkout_token', (string) Str::uuid());
+        return redirect()->route('my.trips')->with('success',
+            'Booking request bhej di gayi hai ('.$booking->booking_no.'). '
+            .'Admin room allotment approve karega, uske baad yahin My Trips me payment ka option aayega. '
+            .'Abhi koi payment nahi liya gaya hai.');
+    }
+
+    /**
+     * The user's own page inside the website: booking requests, approved
+     * bookings waiting for payment, and confirmed trips.
+     */
+    public function myTrips(Request $request)
+    {
+        $bookings = Booking::query()
+            ->where('user_id', $request->user()->id)
+            ->with(['item', 'payment', 'rooms.room.roomType'])
+            ->latest()
+            ->paginate(10);
+
+        return view('frontend.my-trips', compact('bookings'));
+    }
+
+    /**
+     * Payment starts only after admin approval.
+     */
+    public function pay(Request $request, Booking $booking)
+    {
+        abort_unless((int) $booking->user_id === (int) $request->user()->id, 404);
+
+        if ($booking->booking_status === 'confirmed' && $booking->payment_status === 'paid') {
+            return redirect()->route('my.trips')->with('success', 'Ye booking pehle se confirmed aur paid hai.');
+        }
+
+        if ($booking->booking_status !== 'approved') {
+            return redirect()->route('my.trips')->withErrors([
+                'payment' => $booking->booking_status === 'pending_approval'
+                    ? 'Admin approval ka intezaar hai. Approve hote hi yahin payment ka option aa jayega.'
+                    : 'Is booking ke liye payment available nahi hai.',
+            ]);
+        }
+
+        if ($redirect = $this->gatewayConfigurationError()) {
+            return redirect()->route('my.trips')->withErrors([
+                'payment' => 'Online payment abhi setup nahi hai. Please call karke payment karein, booking approved hai.',
+            ]);
+        }
+
+        $booking->loadMissing('rooms.room.roomType');
+        if ($booking->rooms->isNotEmpty() && $booking->hold_expires_at?->isPast()) {
+            $rooms = $booking->rooms->map(fn ($allocation) => $allocation->room)->filter();
+            $availability = app(RoomAvailability::class)->forRooms(
+                $rooms, $booking->check_in, $booking->check_out, $booking->id
+            );
+            foreach ($booking->rooms as $allocation) {
+                if ($allocation->quantity > ($availability[$allocation->room_id]['available'] ?? 0)) {
+                    return redirect()->route('my.trips')->withErrors([
+                        'payment' => 'Payment ka samay khatm ho gaya aur room ab available nahi hai. Please nayi request bhejein ya call karein.',
+                    ]);
+                }
+            }
+        }
+        $booking->update(['hold_expires_at' => now()->addHours(24)]);
+
+        $contact = [
+            'name' => $booking->contact_name,
+            'email' => $booking->contact_email,
+            'phone' => $booking->contact_phone,
+        ];
+        $payment = $booking->payment;
+        if ($payment && $payment->payment_status === 'created' && $payment->gateway_order_id) {
+            return view('frontend.payment.checkout', [
+                'booking' => $booking,
+                'payment' => $payment,
+                'itemName' => $this->bookingItemName($booking),
+                'key' => config('services.razorpay.key'),
+                'amountPaise' => (int) round((float) $payment->amount * 100),
+                'contact' => $contact,
+            ]);
+        }
+
+        $amountPaise = (int) round((float) $booking->grand_total * 100);
+        $paymentData = [
+            'booking_id' => $booking->id,
+            'user_id' => $booking->user_id,
+            'user_email' => $booking->contact_email,
+            'gateway_name' => 'razorpay',
+            'gateway_order_id' => null,
+            'gateway_payment_id' => null,
+            'currency' => 'INR',
+            'base_amount' => $booking->total_amount,
+            'gst_percentage' => $booking->gst_percentage,
+            'gst_amount' => $booking->gst_amount,
+            'gst_category' => $booking->gst_category,
+            'amount' => $booking->grand_total,
+            'payment_status' => 'created',
+        ];
+        $payment = $payment ? tap($payment)->update($paymentData) : Payment::create($paymentData);
+
+        try {
+            $response = $this->sendRazorpayRequest('POST', '/orders', $booking, $payment, [
+                'amount' => $amountPaise,
+                'currency' => 'INR',
+                'receipt' => $booking->booking_no,
+                'notes' => [
+                    'booking_id' => (string) $booking->id,
+                    'booking_type' => $booking->item_type,
+                ],
+            ]);
+        } catch (ConnectionException $exception) {
+            return redirect()->route('my.trips')->withErrors([
+                'payment' => 'Payment service se connect nahi ho paya. Thodi der me phir try karein, booking approved hi rahegi.',
+            ]);
         }
 
         $orderId = $response->json('id');
-        if (
-            ! $response->successful() ||
-            ! is_string($orderId) ||
-            $orderId === '' ||
-            (int) $response->json('amount') !== $amountPaise ||
-            $response->json('currency') !== 'INR'
-        ) {
-            $this->markOrderCreationFailed($booking, $payment);
-            Log::error('Razorpay order creation failed.', [
+        if (! $response->successful() || ! is_string($orderId) || $orderId === ''
+            || (int) $response->json('amount') !== $amountPaise
+            || $response->json('currency') !== 'INR') {
+            Log::error('Razorpay order creation failed after approval.', [
                 'booking_id' => $booking->id,
                 'http_status' => $response->status(),
             ]);
 
-            return back()->withInput()->withErrors([
-                'payment' => 'The payment service could not start checkout. Please try again.',
-            ])->with('new_checkout_token', (string) Str::uuid());
+            return redirect()->route('my.trips')->withErrors([
+                'payment' => 'Payment start nahi ho paya. Booking approved hai, phir se try karein.',
+            ]);
         }
 
         $payment->update(['gateway_order_id' => $orderId]);
-        $booking->load('rooms.room.roomType');
 
         return view('frontend.payment.checkout', [
             'booking' => $booking,
             'payment' => $payment,
-            'itemName' => $itemName,
+            'itemName' => $this->bookingItemName($booking),
             'key' => config('services.razorpay.key'),
             'amountPaise' => $amountPaise,
             'contact' => $contact,
@@ -876,35 +938,8 @@ class BookingPaymentController extends Controller
     {
         abort_unless($booking->item_type === $itemType && (int) $booking->item_id === $itemId, 404);
 
-        $payment = $booking->payment;
-        if ($payment?->payment_status === 'paid') {
-            return $this->result($booking, $payment, 'success', 'Your booking is confirmed and payment was received.');
-        }
-
-        if ($payment?->gateway_order_id && $payment->payment_status === 'created') {
-            if ($booking->hold_expires_at && $booking->hold_expires_at->isPast()) {
-                return back()->withInput()->withErrors([
-                    'payment' => 'This room reservation expired. Please start a new booking to check availability again.',
-                ])->with('new_checkout_token', (string) Str::uuid());
-            }
-
-            return view('frontend.payment.checkout', [
-                'booking' => $booking,
-                'payment' => $payment,
-                'itemName' => $this->bookingItemName($booking),
-                'key' => config('services.razorpay.key'),
-                'amountPaise' => (int) round((float) $payment->amount * 100),
-                'contact' => [
-                    'name' => $booking->contact_name,
-                    'email' => $booking->contact_email,
-                    'phone' => $booking->contact_phone,
-                ],
-            ]);
-        }
-
-        return back()->withInput()->withErrors([
-            'payment' => 'This checkout could not be resumed. Please start a new booking.',
-        ])->with('new_checkout_token', (string) Str::uuid());
+        return redirect()->route('my.trips')->with('success',
+            'Ye booking request pehle se bheji ja chuki hai ('.$booking->booking_no.'). Status yahin dikhega.');
     }
 
     private function markOrderCreationFailed(Booking $booking, Payment $payment): void
@@ -912,9 +947,9 @@ class BookingPaymentController extends Controller
         DB::transaction(function () use ($booking, $payment): void {
             $payment->update(['payment_status' => 'failed']);
             $booking->update([
-                'payment_status' => 'failed',
-                'booking_status' => 'cancelled',
-                'hold_expires_at' => null,
+                'payment_status' => 'pending',
+                'booking_status' => 'approved',
+                'hold_expires_at' => now()->addHours(24),
             ]);
         });
     }
@@ -930,10 +965,12 @@ class BookingPaymentController extends Controller
             }
 
             $lockedPayment->update(['payment_status' => 'failed']);
+            // Approval stays valid; guest can retry payment from My Trips.
             $lockedBooking->update([
-                'payment_status' => 'failed',
-                'booking_status' => 'cancelled',
-                'hold_expires_at' => null,
+                'payment_status' => 'pending',
+                'booking_status' => $lockedBooking->booking_status === 'confirmed'
+                    ? 'confirmed' : 'approved',
+                'hold_expires_at' => now()->addHours(24),
             ]);
         });
     }

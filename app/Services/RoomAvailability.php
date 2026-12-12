@@ -44,7 +44,11 @@ class RoomAvailability
                             $confirmedQuery->where('booking_status', 'confirmed')
                                 ->where('payment_status', 'paid');
                         })->orWhere(function ($reservationQuery): void {
-                            $reservationQuery->where('booking_status', 'pending')
+                            // Booking request waiting for admin approval, or
+                            // approved and waiting for the guest to pay.
+                            $reservationQuery->whereIn('booking_status', [
+                                    'pending', 'pending_approval', 'approved',
+                                ])
                                 ->where('payment_status', 'pending')
                                 ->where('hold_expires_at', '>', now());
                         });

@@ -1700,7 +1700,7 @@ body.auth-page {
 }
 
 body.auth-page .auth-shell {
-    width: min(100% - 2rem, 520px);
+    width: min(100% - 2rem, 1020px);
     margin: 0 auto;
     padding: clamp(2rem, 6vw, 4.5rem) 0;
 }
@@ -1726,7 +1726,8 @@ body.auth-page form {
 
 body.auth-page .login-card,
 body.auth-page .card {
-    padding: clamp(1.6rem, 4vw, 2.4rem) !important;
+    padding: 0 !important;
+    overflow: hidden;
     border: 1px solid var(--ps-line-soft) !important;
     border-radius: 24px !important;
     background: rgba(255, 253, 248, .97) !important;
@@ -1950,3 +1951,46 @@ body.frontend-site .trust-item .trust-icon { margin-left: 0 !important; margin-r
 body.frontend-site .hero-divider,
 body.frontend-site .about-divider,
 body.frontend-site .contact-divider { margin-left: 0 !important; margin-right: auto !important; }
+
+
+/* Auth pages: two-column card must breathe (login + register) */
+body.auth-page .auth-site-brand strong { color: var(--ps-gold) !important; }
+body.auth-page .form-side { padding: clamp(2rem, 4.5vw, 3.4rem) !important; }
+body.auth-page .info-side {
+    background:
+        linear-gradient(160deg, rgba(10, 31, 25, .92), rgba(23, 58, 48, .78)),
+        url('../../assets/image/about.png') center / cover no-repeat !important;
+}
+body.auth-page .brand-name { font-family: var(--ps-serif) !important; font-weight: 600 !important; }
+body.auth-page .input-group-custom {
+    border: 1px solid var(--ps-line) !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+}
+body.auth-page .input-icon-box {
+    background: var(--ps-sage) !important;
+    color: var(--ps-pine) !important;
+}
+body.auth-page .form-control-custom { border: 0 !important; background: transparent !important; }
+body.auth-page .btn-full,
+body.auth-page .btn-next,
+body.auth-page .btn-submit {
+    border-radius: 999px !important;
+    background: var(--ps-pine) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+}
+body.auth-page .btn-full:hover,
+body.auth-page .btn-next:hover { background: var(--ps-pine-2) !important; }
+body.auth-page .wizard-step.active { color: var(--ps-pine) !important; }
+body.auth-page .wizard-step.active .step-circle {
+    border-color: var(--ps-pine) !important;
+    background: var(--ps-pine) !important;
+    color: #f3e7d3 !important;
+}
+body.auth-page .link-forgot,
+body.auth-page .link-signup { color: var(--ps-pine) !important; }
+@media (max-width: 991.98px) {
+    body.auth-page .info-side { display: none !important; }
+    body.auth-page .auth-shell { width: min(100% - 2rem, 560px); }
+}
